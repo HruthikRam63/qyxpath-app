@@ -1,254 +1,221 @@
 # QyxPath — UI/UX Design
 
+**Last updated:** 29 November 2026
+
 ## 1. Design Goal
 
-QyxPath should look like a modern, clean and professional developer tool.
+I want QyxPath to feel like a small, thoughtful developer product rather than a generic form or an IDE clone.
 
-The interface should be easy for beginners to understand. Users should not need technical knowledge of the application to navigate it.
+The interface should look polished, but it should also be easy to understand. A person who is new to XPath should be able to work out what to paste and what to do next.
 
-The design should be simple on the outside while the actual functionality handles the complex work.
+The visual design is an important part of the project. It should make the tool pleasant to use without hiding the actual work behind decoration.
 
-## 2. Design Style
+## 2. Design Direction
 
-- Modern and minimal.
-- Clean layout with proper spacing.
-- Professional colours and typography.
-- No unnecessary gradients or animations.
-- No chatbot-style interface.
-- No excessive cards or decorative elements.
-- Consistent design across all screens.
+The current design uses:
 
-## 3. Colour Theme
+- A clean single-page application.
+- A centered liquid-glass frame for the main application.
+- A simple top navigation instead of a left sidebar.
+- Soft surfaces, rounded panels and subtle background lighting.
+- A warm red colour direction in light mode.
+- A near-black colour direction in dark mode.
+- A capybara mascot used in the introduction and loading experience.
+- Gentle transitions, with support for reduced motion.
 
-| Element | Light Mode | Dark Mode |
-|---|---|---|
-| Main background | #F8FAFC | #0F1117 |
-| Sidebar | #FFFFFF | #151821 |
-| Content surface | #FFFFFF | #1B202B |
-| Primary text | #171A23 | #F1F3F8 |
-| Secondary text | #667085 | #9AA4B2 |
-| Borders | #E5E7EB | #2B3240 |
-| Primary accent | #4F6BED | #7890FF |
-| Success | #16865B | #35B982 |
-| Error | #D64545 | #F06B6B |
-| Warning | #B7791F | #E5AD4B |
+The design should remain readable and should not become crowded with unnecessary cards or effects.
 
-Users should be able to switch between light and dark themes. A system theme option can also be provided.
+## 3. Application Screens
 
-## 4. Typography
+The application currently has an introductory screen followed by five main views.
 
-- Main font: Inter.
-- Fallback: system sans-serif.
-- Code font: JetBrains Mono.
-- Page headings: 24–28px.
-- Section headings: 16–18px.
-- Normal text: 14–15px.
-- Supporting text: 12–13px.
+### 3.1 Intro screen
 
-## 5. Application Layout
+Purpose: Introduce the product and give users a clear starting point.
 
-### Desktop
+Current elements:
 
-- Left sidebar of approximately 240px.
-- Main workspace uses the remaining space.
-- Header contains the current page title and theme/settings access.
-- Main content has comfortable spacing.
-- Avoid unnecessary panels.
+- Animated Q/P mark and QyxPath wordmark.
+- Introductory message: “Find the right element. Keep your tests happy.”
+- Short explanation of the tool.
+- Capybara coding-scene artwork.
+- “Let's begin” action.
+- Theme toggle.
 
-### Sidebar
+The intro animation should settle into the application without making the user wait unnecessarily. Reduced-motion preferences should be respected.
 
-The sidebar contains:
+### 3.2 Workspace
 
-1. QyxPath logo and name.
-2. Home.
-3. XPath Generator.
-4. History.
-5. Documentation.
-6. Settings.
+Purpose: Collect the HTML and original XPath.
 
-### Mobile
+Current elements:
 
-- Sidebar becomes a slide-out menu.
-- Header becomes compact.
-- Content uses the full available width.
-- Sections stack vertically.
-- Buttons become touch-friendly.
-- Long code expressions can scroll horizontally.
-
-## 6. Screens
-
-### Screen 1 — Home / Dashboard
-
-Purpose: Help users understand the tool and start quickly.
-
-Elements:
-
-- Welcome heading: "What are we working on today?"
-- Short introduction.
-- Generate XPath button.
-- Recent activity.
-- Quick-start instructions.
-- Documentation shortcut.
-
-Avoid unnecessary charts and statistics.
-
-### Screen 2 — XPath Generator
-
-Purpose: Collect the user's HTML and original XPath.
-
-Elements:
-
-- Page heading: XPath Generator.
-- HTML input area.
+- “Build your locator” heading.
+- HTML context input.
 - Original XPath input.
-- Example input option.
-- Clear button.
-- Generate XPath button.
-- Helpful input instructions.
+- Line numbers and character count for the HTML input.
+- Sample HTML loading action.
+- Clear action.
+- Generate locators action.
+- A small capybara tip.
 
-Desktop layout should provide enough space for HTML input. Mobile layout should stack the inputs.
+The HTML area should have enough space for a useful section of markup. The XPath field should remain easy to find.
 
-### Screen 3 — Locator Results
+### 3.3 Results
 
-Purpose: Display generated locators and their validation results.
+Purpose: Show the layout in which locator suggestions and code will appear.
 
-Elements:
+Current preview elements include:
 
-- Generated XPath suggestions.
-- CSS selector suggestions.
-- Match count.
-- Uniqueness status.
-- Copy action.
-- Select locator action.
-- Retry action.
+- Suggested XPath.
+- CSS selector example.
+- Copy actions.
+- Validation preview.
+- Code snippet preview.
+- Language and framework selectors.
+- Back-to-input navigation.
 
-Validation states:
+At this stage, the displayed locator and validation content is preview data. The real locator engine will replace it after backend integration.
 
-- Unique match.
-- Multiple matches.
-- No matches.
-- Invalid selector.
+The interface should eventually make the difference between a unique match, multiple matches, no match and invalid syntax easy to understand.
 
-Advanced details should be expandable rather than displayed all at once.
+### 3.4 History
 
-### Screen 4 — Code Generator
+Purpose: Let users revisit earlier preview generations.
 
-Purpose: Convert the selected locator into automation code.
+The current view provides an empty state and a list of preview entries when available. The current history is held in JavaScript memory and is not persistent across reloads.
 
-Elements:
+Search, persistent storage, delete and export behaviour can be added when the history feature is developed further.
 
-- Selected locator.
-- Programming language dropdown.
-- Framework dropdown.
-- Code preview.
-- Copy Code button.
-- Back to Results action.
+### 3.5 Guide
 
-Supported combinations:
+Purpose: Help users understand the basic workflow.
 
-| Language | Framework |
-|---|---|
-| Python | Selenium |
-| Python | Playwright |
-| Java | Selenium |
-| Java | Playwright |
-| C# | Selenium |
-| C# | Playwright |
+The guide is organised as simple steps:
 
-### Screen 5 — History
+1. Copy the HTML around the element.
+2. Copy its original XPath from DevTools.
+3. Generate and review locator ideas.
 
-Purpose: Allow users to revisit earlier generations.
+It also includes a short capybara note. Instructions should use plain language and avoid assuming that the user already knows XPath terminology.
 
-Elements:
+### 3.6 Settings
 
-- Search field.
-- Previous generations list.
-- Date and locator information.
-- Reopen action.
-- Delete action.
-- Export option.
+Purpose: Let users change useful interface preferences.
 
-Show a simple message when no history is available.
+The current settings are grouped into:
 
-### Screen 6 — Settings & Help
+- **Appearance:** theme and font size.
+- **Accessibility:** reduced motion and high contrast.
+- **Workspace preferences:** layout density and default language/framework.
+- **Privacy & data:** clear the current preview history.
+- **About QyxPath:** basic project information.
 
-Purpose: Manage preferences and provide instructions.
+Only settings that affect the current application should be shown as working controls.
 
-Settings:
+## 4. Navigation
 
-- Light, dark or system theme.
-- Default programming language.
-- Default automation framework.
-- Clear history.
+The main application uses a top navigation with:
 
-Help:
+- Workspace
+- History
+- Guide
+- Settings
 
-- Getting started.
-- Copying HTML from DevTools.
-- Getting the original XPath.
-- Understanding validation results.
-- Supported languages and frameworks.
-- Common errors and solutions.
+Results is opened from the workspace after the preview generation action. Users can return to the input view without losing their current values.
 
-## 7. Reusable UI Components
+There is no left sidebar in the current design.
 
-The following components should maintain the same appearance across the application:
+## 5. Visual System
 
-- Sidebar.
-- Header.
-- Primary and secondary buttons.
-- Text inputs.
-- HTML input area.
-- Dropdowns.
-- Locator result sections.
-- Status indicators.
-- Code preview.
-- Toast notifications.
-- Confirmation messages.
-- Empty states.
+### 5.1 Colour themes
 
-## 8. Interaction Behaviour
+The colour values are maintained as CSS variables in `theme.css`.
 
-- Show clear loading indicators during generation.
-- Display validation messages near the relevant input.
-- Show a confirmation message after copying.
-- Ask for confirmation before deleting history.
-- Provide visible hover, focus and disabled states.
-- Support keyboard navigation.
-- Preserve entered information when navigating between generator stages.
+The current direction is:
 
-## 9. Navigation Flow
-
-Home → XPath Generator → Locator Results → Code Generator.
-
-Additional navigation:
-
-- Home → History → Reopen previous generation.
-- Sidebar → Documentation.
-- Sidebar → Settings.
-
-Users should be able to return to previous stages without losing their inputs.
-
-## 10. Responsive Design
-
-| Feature | Desktop | Mobile |
+| Area | Light theme | Dark theme |
 |---|---|---|
-| Sidebar | Fixed | Slide-out |
-| Header | Full | Compact |
-| HTML input | Large workspace | Stacked |
-| Results | Structured sections | Stacked sections |
-| Code preview | Full panel | Horizontal scrolling |
-| Buttons | Inline | Full-width where useful |
+| Background | Warm pale red | Near black |
+| Main surfaces | Soft warm white/red | Dark charcoal |
+| Primary text | Deep warm brown/red | Soft white |
+| Secondary text | Muted warm tones | Light muted tones |
+| Accent | Warm red | Coral red |
+| Borders | Soft red-tinted lines | Subtle light borders |
 
-## 11. Design Rules
+The exact values live in the CSS variables. This table describes the visual direction rather than duplicating every token.
 
-- Keep the interface consistent.
-- Use icons only when they help users understand an action.
-- Avoid unnecessary decoration.
-- Keep text simple and readable.
-- Make important actions easy to find.
-- Maintain the same design standards in both themes.
+### 5.2 Typography
 
-## 12. Final Design Goal
+The current font roles are:
 
-QyxPath should feel like a well-designed, reliable developer product that anyone can use without difficulty.
+| Font | Use |
+|---|---|
+| Oregano | Main interface text |
+| Tangerine | Brand and selected display headings |
+| Quintessential | Selected buttons and emphasis labels |
+| DM Mono | XPath, CSS selectors and code |
+
+Font choices are controlled through CSS variables. They should not be repeated as inline styles throughout the HTML.
+
+### 5.3 Frame and panels
+
+The main application uses one centered liquid-glass frame around the top bar, views and footer.
+
+The frame uses translucent surfaces, blur, soft borders and shadows. Panels inside it should follow the same visual language while keeping enough contrast for text and controls.
+
+## 6. Interaction and Motion
+
+The current interface includes:
+
+- Q/P logo reveal and intro transition.
+- Soft view transitions and hover/focus states.
+- A loading overlay with changing capybara expressions.
+- A reaction action that changes the capybara's mood and message.
+- Theme changes.
+- Settings that visibly update the interface.
+- Toast messages for small confirmations.
+
+Motion should support the experience, not distract from the task. Reduced-motion settings must reduce or disable non-essential animation.
+
+## 7. Responsive Behaviour
+
+The layout includes breakpoints for narrower screens.
+
+The intended behaviour is:
+
+- Keep the top navigation usable on smaller screens.
+- Stack workspace input panels when there is not enough horizontal space.
+- Keep buttons and inputs comfortable to use.
+- Allow long locator and code strings to wrap or scroll safely.
+- Reduce spacing on shorter desktop viewports where needed.
+- Avoid clipping important controls or content.
+
+The current visual verification was performed on a desktop browser. Mobile layouts should receive a separate hands-on check before being described as fully verified.
+
+## 8. Accessibility and Usability
+
+The interface should:
+
+- Use semantic HTML elements.
+- Keep keyboard focus visible.
+- Provide labels or accessible names for controls.
+- Respect reduced-motion preferences.
+- Offer a high-contrast option.
+- Use readable text and sufficient contrast.
+- Avoid using colour as the only way to communicate a validation state.
+
+## 9. Design Decisions
+
+A few decisions guide the design:
+
+- Use top navigation instead of a sidebar to keep the workspace open.
+- Keep the HTML input prominent because it is the main input to the tool.
+- Keep code and locator strings visually distinct from normal text.
+- Use the capybara as a small product character, not as a chatbot.
+- Keep the current interface focused on locator work.
+- Make preview-only functionality clear until the backend is connected.
+
+## 10. Design Goal
+
+QyxPath should be pleasant to open, easy to understand and practical to use. I will continue refining the design as I test it at different screen sizes and connect the real locator engine.

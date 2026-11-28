@@ -1,96 +1,121 @@
 # QyxPath — Project Overview
 
-## 1. About the Project
+## 1. What is QyxPath?
 
-QyxPath is a web-based tool that helps software testers create better XPath and CSS selectors from HTML.
+QyxPath is a web-based locator assistant that I am building to help software testers work with XPath and CSS selectors.
 
-When testers automate web applications, finding a reliable locator for an element can take time. QyxPath aims to make this process easier by generating and checking multiple locator options.
+When writing Selenium or Playwright tests, finding a stable locator can take time. A locator copied directly from browser DevTools may be long, difficult to maintain, or dependent on an attribute that changes.
 
-## 2. Problem We Are Solving
+QyxPath is intended to make that work easier. The user provides a section of HTML and the original XPath for the target element. The application will then suggest alternative locators and, later, generate automation code.
 
-While working with Selenium or Playwright, testers often face problems such as:
+I am building this project step by step so I can understand how the frontend, backend, HTML parsing and locator-generation logic work together.
 
-- Long and complicated XPath expressions.
-- Dynamic IDs that change frequently.
-- Locators that identify multiple elements.
-- Locators that stop working when the page structure changes.
-- Spending extra time manually creating and checking selectors.
+## 2. The Problem I Want to Solve
 
-QyxPath aims to reduce this effort.
+Testers may run into problems such as:
 
-## 3. Main Goal
+- Long XPath expressions copied from DevTools.
+- IDs or other attributes that change between page loads.
+- One locator matching more than one element.
+- Locators that depend too much on the page structure.
+- Time spent creating and checking selectors manually.
 
-Provide one simple workspace where testers can:
+QyxPath aims to help by suggesting simpler locator options and checking them against the HTML supplied by the user.
 
-1. Paste the relevant HTML structure.
-2. Enter the original XPath.
-3. Generate alternative XPath and CSS selectors.
-4. Check whether the generated locators match the expected element.
-5. Generate automation code in their preferred language and framework.
+## 3. Main Workflow
 
-## 4. Who Can Use It?
+The planned workflow is:
 
-- Manual testers learning automation.
-- Automation testers.
-- Selenium developers.
-- Playwright developers.
-- QA engineers working with web applications.
+1. Paste the HTML around the element.
+2. Paste the original XPath copied from DevTools.
+3. Let QyxPath identify the target element in the supplied HTML.
+4. Generate alternative XPath expressions and CSS selectors.
+5. Check locator syntax and how many elements each locator matches.
+6. Choose a locator.
+7. Select a programming language and automation framework.
+8. Generate a code example for the selected combination.
 
-## 5. Technology Stack
+The first version works with the HTML provided by the user. It does not inspect a live website by itself.
 
-| Area | Technology |
-|---|---|
-| Frontend | HTML, CSS, JavaScript |
-| Backend | Python, Flask |
-| HTML parsing and XPath evaluation | lxml |
-| Version control | Git and GitHub |
-| Testing (planned) | Python, Pytest, Playwright |
+## 4. Who May Find It Useful?
 
-## 6. Main Features
+- People learning Selenium or Playwright.
+- Manual testers moving towards automation.
+- Automation testers who work with XPath regularly.
+- QA engineers who want to compare locator options.
+- Developers who write browser automation tests.
 
-- XPath generation.
-- CSS selector generation.
-- Locator validation.
-- Dynamic ID handling.
-- Multiple locator suggestions.
-- Automation code generation.
-- Retry and error handling.
-- Generation history.
-- Export options.
-- Light and dark themes.
+## 5. Technology
 
-## 7. Project Scope
+| Area | Technology | How it is used |
+|---|---|---|
+| Frontend structure | HTML | Application screens and input fields |
+| Frontend styling | CSS | Layout, themes, typography and responsive behaviour |
+| Frontend behaviour | Vanilla JavaScript | Navigation, settings and workspace interactions |
+| Backend | Python and Flask | Planned API and application processing |
+| HTML and XPath processing | lxml | Planned HTML parsing and XPath evaluation |
+| Version control | Git and GitHub | Track development and changes |
+| Automated testing | Pytest and Playwright | Planned testing in a separate test project |
 
-### Version 1
+The application is being developed in Python, but the automation snippets are planned for Python, Java and C#.
 
-The first version will work using HTML and XPath provided by the user.
+## 6. Supported Automation Combinations
 
-It will generate and validate locators against the supplied HTML.
+| Language | Selenium | Playwright |
+|---|---:|---:|
+| Python | Planned | Planned |
+| Java | Planned | Planned |
+| C# | Planned | Planned |
 
-### Version 2
+These are intended output combinations. They are not yet connected to a working code-generation backend.
 
-Future improvements may include browser integration, live webpage inspection and element highlighting.
+## 7. Current Development Status — 29 November 2026
+
+### Frontend work completed
+
+- Built an introductory screen with an animated Q/P brand reveal.
+- Added the main application workspace.
+- Added Results, History, Guide and Settings views.
+- Added light, dark and system theme handling.
+- Added saved font-size, layout-density, reduced-motion and high-contrast preferences.
+- Added language and framework preference controls.
+- Added a shared loading overlay with capybara reactions.
+- Added sample HTML loading, preview locator output, copy actions and preview history.
+- Split the frontend into separate CSS and JavaScript files.
+
+### What is still a preview
+
+The current workspace can display sample locator results. It does not yet parse the pasted HTML or generate real XPath and CSS selectors. The validation panel and code snippet are also preview content.
+
+History currently lives in the browser session while the page is running. Persistent history storage has not been implemented.
+
+### Next major work
+
+The next major stage is to connect the frontend to Flask and build the HTML parsing and locator-generation features.
 
 ## 8. Development Approach
 
-We will build the project in small stages:
+I am following a step-by-step approach:
 
-1. Requirements and documentation.
-2. UI/UX design.
-3. Application architecture.
-4. Frontend layout.
-5. Backend setup.
-6. HTML parsing.
-7. XPath generation.
-8. CSS selector generation.
-9. Locator validation.
-10. Automation code generation.
-11. Error handling and retry.
-12. History and export.
-13. Testing and final improvements.
+1. Understand the problem and write down the requirements.
+2. Plan the screens and application structure.
+3. Build the frontend.
+4. Set up the Flask backend.
+5. Learn how to parse the supplied HTML.
+6. Identify the target element using the original XPath.
+7. Generate alternative XPath and CSS selectors.
+8. Validate the generated locators.
+9. Add automation code generation.
+10. Improve error handling and retry behaviour.
+11. Add persistent history and export.
+12. Test, review and document the application.
 
-Each feature will be implemented and checked before moving to the next one.
+I will update this plan as the implementation changes.
 
 ## 9. Project Goal
 
-The goal is to build a simple, reliable and useful developer tool that helps testers save time while creating automation locators.
+My goal is to build a useful tool while learning the engineering decisions behind it. I want the code to be understandable, organised and maintainable, rather than simply making the interface look complete.
+
+---
+
+*This document describes the current project direction. Features marked as planned are not presented as completed functionality.*

@@ -1,152 +1,166 @@
 # QyxPath — Application Architecture
 
-## 1. Introduction
+## 1. Purpose
 
-This document explains how QyxPath is organised and how its different parts communicate.
+This document explains how I plan to organise QyxPath and how its frontend and backend will work together.
 
-We will use a simple frontend and backend structure. Each major responsibility will be kept separate so that the project is easier to understand, maintain and improve.
+The main idea is to keep each responsibility in a suitable place. For example, the frontend should handle the interface, while the backend should process HTML and generate locators.
+
+The architecture will grow as features are implemented. I do not need to create every planned module before it is useful.
 
 ## 2. Technology Stack
 
-| Layer | Technology | Purpose |
+| Layer | Technology | Responsibility |
 |---|---|---|
 | Frontend | HTML | Page structure |
-| Frontend | CSS | Design and responsive layout |
-| Frontend | JavaScript | User interactions |
-| Backend | Python | Main application logic |
-| Backend | Flask | API and application server |
-| HTML processing | lxml | Parse HTML and evaluate XPath |
+| Frontend | CSS | Layout, themes and visual styles |
+| Frontend | Vanilla JavaScript | User interactions |
+| Backend | Python | Application logic |
+| Backend web framework | Flask | Serve the application and expose APIs |
+| HTML and XPath processing | lxml | Parse HTML and evaluate XPath |
 | Version control | Git and GitHub | Track code changes |
-| Future testing | Pytest and Playwright | Automated testing |
+| Automated testing | Pytest and Playwright | Planned automated checks |
 
-## 3. High-Level Architecture
+## 3. High-Level Structure
 
-The application has three main parts:
+QyxPath has two main application layers.
 
-### Frontend
+### 3.1 Frontend
 
-The frontend is what users see and interact with.
+The frontend is the part users see and interact with.
 
-Responsibilities:
+It is responsible for:
 
-- Display the six application screens.
-- Collect HTML and original XPath input.
-- Send requests to the backend.
-- Display generated locators and validation results.
-- Allow users to select language and framework.
-- Display generated automation code.
+- Showing the intro screen and application views.
+- Collecting HTML and the original XPath.
+- Sending user input to the backend when the API is available.
+- Displaying locator suggestions and validation details.
+- Allowing the user to choose a language and framework.
+- Showing generated automation code.
+- Managing appearance and workspace preferences.
 
-### Backend
+The current frontend is implemented. Locator generation is still a preview and has not yet been connected to the backend.
 
-The backend receives requests from the frontend and processes them.
+### 3.2 Backend
 
-Responsibilities:
+The backend will receive requests from the frontend and perform the processing.
 
-- Validate incoming data.
-- Process the supplied HTML.
+It is planned to:
+
+- Check incoming input.
+- Parse the supplied HTML.
+- Evaluate the original XPath against that HTML.
 - Identify the target element.
-- Generate XPath and CSS selector suggestions.
+- Generate alternative XPath expressions and CSS selectors.
 - Validate generated locators.
-- Generate automation code.
-- Handle errors and retries.
+- Prepare automation code for the selected language and framework.
+- Return understandable errors and retry information.
 
-### Services
+## 4. Planned Request Flow
 
-Services contain the main processing logic. They will be separate Python modules so that each feature has a clear responsibility.
+When the backend is connected, the expected flow will be:
 
-## 4. Application Flow
+1. The user enters HTML and an original XPath in the workspace.
+2. The frontend sends both values to a Flask API.
+3. Flask checks that the required values are present.
+4. The HTML parser processes the supplied markup.
+5. The element-finding logic evaluates the original XPath.
+6. The locator generator creates alternative XPath and CSS selectors.
+7. The validator checks syntax and match counts against the supplied HTML.
+8. Flask returns the results as JSON.
+9. The frontend displays the suggestions and their validation details.
+10. The user selects a locator and chooses a language and framework.
+11. The code-generation logic creates the corresponding automation snippet.
 
-1. User opens QyxPath.
-2. Frontend displays the application.
-3. User enters HTML and the original XPath.
-4. Frontend sends the input to the Flask backend.
-5. Backend validates the input.
-6. HTML processing service parses the supplied HTML.
-7. Locator generation service creates alternative locators.
-8. Validation service checks the generated locators.
-9. Backend sends the results to the frontend.
-10. User selects a locator.
-11. Code generation service creates automation code.
-12. Frontend displays the final code.
+This is the planned backend flow. The current frontend does not perform these processing steps yet.
 
-## 5. Backend Module Responsibilities
+## 5. Planned Backend Modules
+
+The following is a possible structure for the backend as the features are implemented:
+
+```text
+backend/
+  app.py
+  routes/
+    generator.py
+    code_generator.py
+    history.py
+  services/
+    html_parser.py
+    element_finder.py
+    xpath_generator.py
+    css_generator.py
+    locator_validator.py
+    code_generator.py
+  utils/
+    input_validation.py
+    error_handler.py
+```
 
 ### Routes
 
-Routes receive API requests and return responses.
+Routes receive HTTP requests and return responses.
 
-Planned modules:
-
-- `routes/generator.py` — locator generation requests.
-- `routes/code_generator.py` — automation code requests.
-- `routes/history.py` — history operations.
+| Module | Planned responsibility |
+|---|---|
+| `routes/generator.py` | Receive locator-generation requests |
+| `routes/code_generator.py` | Receive code-generation requests |
+| `routes/history.py` | Handle history operations if history is moved to the backend |
 
 ### Services
 
-Services contain the actual application logic.
+Services contain the main processing logic.
 
-Planned modules:
-
-- `services/html_parser.py` — parse and inspect HTML.
-- `services/element_finder.py` — identify the target element.
-- `services/xpath_generator.py` — generate XPath suggestions.
-- `services/css_generator.py` — generate CSS selectors.
-- `services/locator_validator.py` — check locator syntax and match count.
-- `services/code_generator.py` — generate Selenium and Playwright code.
+| Module | Planned responsibility |
+|---|---|
+| `services/html_parser.py` | Parse the supplied HTML |
+| `services/element_finder.py` | Find the target element |
+| `services/xpath_generator.py` | Create XPath suggestions |
+| `services/css_generator.py` | Create CSS selector suggestions |
+| `services/locator_validator.py` | Check syntax and match count |
+| `services/code_generator.py` | Create Selenium and Playwright snippets |
 
 ### Utilities
 
-Utilities contain shared helper functions.
+Shared helper functions can be added when needed, such as input checks and consistent error formatting.
 
-Examples:
+## 6. Frontend Structure
 
-- Input validation.
-- Error formatting.
-- Common response handling.
+The current frontend is a single-page application.
 
-We will add modules when the relevant feature is implemented instead of creating unnecessary files in advance.
+```text
+frontend/
+  index.html
+  assets/
+  css/
+    theme.css
+    layout.css
+    components.css
+    style.css
+  js/
+    app.js
+    components.js
+    intro.js
+    navigation.js
+    settings.js
+    theme.js
+```
 
-## 6. Frontend Module Responsibilities
+The detailed responsibility of each frontend file is documented in [FRONTEND_ARCHITECTURE.md](FRONTEND_ARCHITECTURE.md).
 
-### HTML
-
-`frontend/index.html`
-
-Main application entry point.
-
-### CSS
-
-- `css/style.css` — existing general stylesheet.
-- `css/theme.css` — light and dark theme variables.
-- `css/layout.css` — sidebar, header and page layout.
-- `css/components.css` — reusable buttons, inputs and result components.
-
-### JavaScript
-
-- `js/app.js` — application startup and shared logic.
-- `js/navigation.js` — screen navigation.
-- `js/theme.js` — theme switching.
-- `js/components.js` — reusable interface rendering where required.
-
-We will reuse existing files and avoid duplicate implementations.
-
-## 7. API Communication
+## 7. Planned API Contract
 
 The frontend and backend will communicate using HTTP requests and JSON.
 
-Planned API endpoints:
+| Method | Endpoint | Purpose | Status |
+|---|---|---|---|
+| GET | `/api/status` | Check whether the backend is responding | Existing starter endpoint; confirm in backend |
+| POST | `/api/generate` | Generate and validate locators | Planned |
+| POST | `/api/code/generate` | Generate automation code | Planned |
+| GET | `/api/history` | Retrieve stored history | Planned |
+| DELETE | `/api/history/<id>` | Delete a stored history item | Planned |
 
-| Method | Endpoint | Purpose |
-|---|---|---|
-| GET | `/api/status` | Check backend availability |
-| POST | `/api/generate` | Generate and validate locators |
-| POST | `/api/code/generate` | Generate automation code |
-| GET | `/api/history` | Retrieve saved history |
-| DELETE | `/api/history/<id>` | Delete a history item |
-
-These endpoints are the planned interface. They will be implemented as the corresponding features are developed.
-
-Example request for locator generation:
+The request shape for locator generation is expected to look like this:
 
 ```json
 {
@@ -155,7 +169,7 @@ Example request for locator generation:
 }
 ```
 
-Example response structure:
+The final response format will be decided when the API is implemented. One possible response shape is:
 
 ```json
 {
@@ -165,102 +179,88 @@ Example response structure:
 }
 ```
 
-The actual response fields will be finalised when we implement the API.
+These examples describe the proposed contract, not a completed API.
 
 ## 8. Locator Generation Approach
 
-QyxPath will use rule-based locator generation.
-
-This means the application will examine the supplied HTML and apply defined rules to create locator suggestions rather than depending on an AI model to invent selectors.
+The first locator engine is intended to use clear, rule-based strategies.
 
 Possible strategies include:
 
 - Stable IDs.
-- Stable attributes.
-- Element text.
-- Parent-child relationships.
+- Stable attributes such as `name`, `type` and `aria-label`.
+- Element text, where it is suitable.
+- Parent and child relationships.
 - Sibling relationships.
 - Relative XPath expressions.
 
-Generated selectors must be validated before being presented as reliable suggestions.
+The engine should not assume that every ID or class is stable. It should inspect the supplied HTML and choose a suitable strategy.
 
-## 9. HTML Processing and Validation
+## 9. Validation Approach
 
-We will use `lxml` to:
+The planned validation process will check:
 
-1. Parse the supplied HTML.
-2. Build a structure that can be inspected.
-3. Evaluate XPath expressions.
-4. Count matching elements.
-5. Identify invalid expressions.
-6. Validate generated XPath suggestions.
+1. Whether the locator syntax is valid.
+2. Whether the locator matches any element in the supplied HTML.
+3. How many elements it matches.
+4. Whether the result is unique in the supplied HTML.
 
-CSS selectors will also need appropriate parsing and match-count validation.
+A locator that matches exactly one element in the supplied HTML is not automatically guaranteed to work on the live website. Live-page behaviour will require browser integration and a separate check.
 
-A unique match in the supplied HTML does not guarantee that the same locator will work on the live webpage.
+The project currently plans to use `lxml` for HTML parsing and XPath evaluation. CSS selector validation will need a suitable selector-evaluation approach when that feature is implemented.
 
-The supplied HTML may be only a fragment of the original page. We must account for this when matching the original XPath against the provided structure.
+## 10. Error Handling and Retry
 
-## 10. Error Handling
+The application should explain common problems in simple language.
 
-The application should handle:
+Examples include:
 
-- Empty input.
+- Missing HTML or XPath.
 - Invalid HTML.
-- Invalid XPath.
-- No matching element.
-- Multiple matching elements.
+- Invalid XPath syntax.
+- No target element found.
+- More than one matching element.
 - Unsupported language or framework.
-- Failed code generation.
-- Unexpected backend errors.
+- Unexpected processing errors.
 
-The retry mechanism will try alternative locator-generation strategies, with a maximum of three attempts.
+The planned retry flow has up to three attempts using alternative locator strategies. If the attempts are unsuccessful, QyxPath should ask the user for the actual error message.
 
-These attempts are generation attempts against the supplied HTML. They do not represent automatic execution against a live browser page.
+These are planned generation attempts against the supplied HTML. They are not automatic retries against a live browser page.
 
-## 11. History and Data Storage
+## 11. History and Storage
 
-History is part of the planned product.
+The current frontend keeps preview history in JavaScript memory while the page is running. It is not yet a persistent history service.
 
-The storage method will be finalised before history implementation. We will keep the storage logic separate from the locator-generation logic so it can be changed later without affecting the main functionality.
+A future implementation can use browser storage or a backend data store. The storage choice should be made when the history feature is developed.
 
 ## 12. Security and Reliability
 
-- Validate all incoming user input.
-- Do not execute user-provided HTML or JavaScript.
-- Handle unexpected input safely.
-- Avoid exposing internal error details to users.
-- Keep frontend and backend responsibilities separate.
-- Return clear and consistent API responses.
+The implementation should follow these basic rules:
 
-## 13. Version Scope
+- Treat pasted HTML as data. Do not execute scripts from it.
+- Validate incoming API data.
+- Escape user-provided values before displaying them as HTML.
+- Prefer `textContent` when inserting plain text into the page.
+- Return understandable errors without exposing unnecessary internal details.
+- Keep frontend presentation separate from backend processing.
+- Avoid storing secrets in source code.
 
-### Version 1
+## 13. Development Stages
 
-- Pasted HTML input.
-- Original XPath input.
-- XPath and CSS selector generation.
-- Locator validation.
-- Automation code generation.
-- Basic history and export.
-- Light and dark themes.
+1. Requirements and documentation.
+2. UI/UX planning.
+3. Application architecture.
+4. Frontend implementation.
+5. Flask API setup.
+6. HTML parsing.
+7. Target element identification.
+8. XPath and CSS generation.
+9. Locator validation.
+10. Automation code generation.
+11. Retry and error handling.
+12. Persistent history and export.
+13. Automated testing and final review.
 
-### Version 2
+## 14. Architecture Principle
 
-- Browser integration.
-- Live webpage inspection.
-- Element highlighting.
-- Additional locator strategies.
-- Further automation improvements.
-
-## 14. Development Approach
-
-We will build and verify each module in stages.
-
-We will not implement all features at once. Each feature should be understandable, maintainable and checked before moving to the next stage.
-
-## 15. Architecture Goal
-
-The architecture should remain simple enough for a beginner to understand while following good software development practices.
-
-The project should be modular, maintainable and easy to extend in future versions.
+I want the project structure to stay simple and understandable. I will add a module when there is a real responsibility for it, and I will test each feature as it is introduced.

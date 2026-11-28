@@ -1,148 +1,139 @@
-# QyxPath – Software Requirements Specification (SRS)
+# QyxPath — Software Requirements Specification
 
-**Document Version:** 1.0  
-**Project Name:** QyxPath  
-**Project Type:** Web-based Application  
-**Status:** Initial Requirements Draft
+**Document version:** 1.1  
+**Project:** QyxPath  
+**Application type:** Web application  
+**Document status:** Updated working specification  
+**Last updated:** 29 November 2026
 
 ---
 
-# 1. Introduction
+## 1. Introduction
 
-## 1.1 What is QyxPath?
+### 1.1 What is QyxPath?
 
-QyxPath is a web-based Automatic XPath Generator designed to help automation testers generate, validate and improve XPath expressions without having to write complicated XPath syntax manually.
+QyxPath is a web-based locator assistant that is being developed to help testers create and compare XPath and CSS selectors.
 
-Users can provide the HTML code of the complete container or section where their target element is located. They will also provide the original XPath copied from Chrome Developer Tools (DevTools) for the particular element they want to interact with.
+The user will provide a section of HTML containing the target element and the original XPath copied from browser DevTools. QyxPath will use those inputs to identify the element and suggest alternative locators.
 
-QyxPath will analyse the supplied HTML and XPath, identify the target element and generate multiple improved XPath expressions and CSS selectors.
+The longer-term plan is to validate the suggestions against the supplied HTML and generate automation code for Selenium or Playwright.
 
-Users can verify the generated XPath expressions, check whether they identify the correct element uniquely, and select their preferred programming language and automation framework to generate ready-to-use Selenium or Playwright code.
+### 1.2 Problem Statement
 
-If a generated locator is incorrect or does not work as expected, QyxPath will try alternative approaches. After three unsuccessful attempts, it will ask the user to provide the error message so that it can suggest a better locator.
+Writing XPath manually can take time, especially when:
 
-The main goal is to make XPath generation easier for beginners while providing useful and reliable locators for experienced automation testers.
+- The original XPath is long.
+- IDs or attributes are generated dynamically.
+- Similar elements exist in the same section.
+- The locator depends on a fragile page hierarchy.
+- A tester needs to compare several possible locator strategies.
 
-## 1.2 Problem Statement
+QyxPath aims to make this process easier by suggesting alternative locators and showing how they match the supplied HTML.
 
-Writing XPath manually can be difficult, especially when working with complex websites, dynamically generated IDs and elements that have similar HTML structures.
+### 1.3 Target Users
 
-Sometimes, the XPath copied directly from browser DevTools is too lengthy, contains unnecessary indexes or breaks when the website structure changes.
-
-QyxPath aims to solve this problem by analysing the supplied HTML and generating simpler, more reliable and reusable locators.
-
-## 1.3 Target Users
-
-- Beginners learning Selenium and Playwright.
+- Beginners learning browser automation.
 - Manual testers moving into automation testing.
-- Automation testers who frequently work with XPath.
-- Selenium and Playwright developers.
-- Experienced QA engineers who want to save time while creating locators.
+- Selenium and Playwright users.
+- QA engineers who work with XPath.
+- Developers who write UI automation tests.
 
----
+## 2. Technology Stack
 
-# 2. Technology Stack
-
-| Component | Technology |
-|---|---|
-| Frontend | HTML, CSS, Vanilla JavaScript |
-| Backend | Python Flask |
-| HTML Parsing | BeautifulSoup / lxml |
-| XPath Processing | lxml |
-| Automation Code Generation | Python |
-| Version Control | Git and GitHub |
-| Automation Testing | Playwright + Pytest (separate project) |
-
-**Note:** The generated automation code will support Python, Java and C#, even though our application itself will initially be developed using Python.
-
----
-
-# 3. How QyxPath Will Work
-
-The expected application workflow is:
-
-1. The user opens the QyxPath website.
-2. The user pastes the complete HTML container of the section containing the target element.
-3. The user pastes the original XPath copied from Chrome DevTools.
-4. QyxPath analyses the supplied HTML and original XPath.
-5. It identifies the target element.
-6. It generates multiple XPath expressions and CSS selectors.
-7. It checks the generated locators for syntax and uniqueness against the supplied HTML.
-8. The user can copy a suggested XPath and verify it in Chrome DevTools.
-9. The user selects a programming language and automation framework.
-10. QyxPath generates the corresponding automation code.
-11. If the locator is not suitable, the user can request another generation attempt.
-12. If all three attempts fail, QyxPath asks the user to provide the error details.
-
----
-
-# 4. Functional Requirements
-
-These are the features QyxPath should provide.
-
-| ID | Requirement | Description |
+| Part | Technology | Status |
 |---|---|---|
-| FR01 | HTML Input | Allow users to paste the complete HTML container. |
-| FR02 | XPath Input | Allow users to paste the original XPath copied from DevTools. |
-| FR03 | HTML Analysis | Read and analyse the supplied HTML structure. |
-| FR04 | Element Identification | Identify the target element using the original XPath. |
-| FR05 | XPath Generation | Generate multiple XPath suggestions for the target element. |
-| FR06 | CSS Generation | Generate alternative CSS selectors. |
-| FR07 | Relative XPath | Generate shorter and more meaningful relative XPath expressions. |
-| FR08 | Dynamic ID Handling | Avoid depending on unstable or dynamically generated IDs. |
-| FR09 | Parent-Child Relationships | Generate XPath using parent, child and sibling relationships when required. |
-| FR10 | Uniqueness Validation | Check how many elements each generated locator matches. |
-| FR11 | Locator Copy | Allow users to copy generated XPath and CSS selectors. |
-| FR12 | Language Selection | Allow users to select Python, Java or C#. |
-| FR13 | Framework Selection | Allow users to select Selenium or Playwright. |
-| FR14 | Code Generation | Generate automation code based on the selected language and framework. |
-| FR15 | Retry Mechanism | Allow users to generate alternative locators when the current suggestions are unsuitable. |
-| FR16 | Error Handling | Identify common errors and provide understandable suggestions. |
-| FR17 | Locator History | Save previously generated locators. |
-| FR18 | Export | Allow users to export generated locators and related code. |
-| FR19 | Element Information | Display the identified element's tag, attributes and text where available. |
-| FR20 | Browser Highlighting | Highlight the actual selected element through future browser integration. |
+| Frontend structure | HTML | Implemented |
+| Frontend styling | CSS | Implemented |
+| Frontend interactions | Vanilla JavaScript | Implemented for current UI |
+| Backend | Python and Flask | Planned integration |
+| HTML parsing | `lxml` | Planned |
+| XPath evaluation | `lxml` | Planned |
+| Version control | Git and GitHub | Used for project tracking |
+| Automated tests | Pytest and Playwright | Planned; separate test project |
 
----
+The application itself is being built with Python on the backend. The generated automation examples are intended to support Python, Java and C#.
 
-# 5. Inputs and Expected Outputs
+## 3. User Workflow
 
-| User Input | Expected Output |
+The planned end-to-end workflow is:
+
+1. Open QyxPath.
+2. Move from the introduction screen into the workspace.
+3. Paste the HTML around the target element.
+4. Paste the original XPath from DevTools.
+5. Submit the inputs.
+6. Let the backend parse the HTML and find the target element.
+7. Review XPath and CSS selector suggestions.
+8. Review validation information.
+9. Choose a locator.
+10. Select a programming language and framework.
+11. Review and copy the generated automation code.
+12. Retry with another locator strategy or provide an error message if needed.
+
+The current UI demonstrates this flow with preview data. The actual locator-processing steps are not yet implemented.
+
+## 4. Functional Requirements
+
+The following requirements describe the intended product. Their status is shown separately so that a planned feature is not confused with an implemented one.
+
+| ID | Requirement | Description | Current status |
+|---|---|---|---|
+| FR01 | HTML input | Allow the user to paste the HTML around the target element. | UI implemented |
+| FR02 | Original XPath input | Allow the user to enter the XPath copied from DevTools. | UI implemented |
+| FR03 | Sample input | Provide sample HTML and XPath for trying the interface. | Implemented |
+| FR04 | HTML parsing | Parse the supplied HTML. | Planned |
+| FR05 | Target identification | Find the target element using the original XPath. | Planned |
+| FR06 | XPath generation | Generate multiple XPath suggestions. | Planned |
+| FR07 | CSS generation | Generate CSS selector suggestions. | Planned |
+| FR08 | Relative XPath | Create shorter relative XPath expressions where suitable. | Planned |
+| FR09 | Dynamic attribute handling | Avoid relying on attributes that appear unstable. | Planned |
+| FR10 | Relationship-based locators | Use parent, child or sibling relationships when useful. | Planned |
+| FR11 | Locator validation | Check syntax and match count against the supplied HTML. | Planned |
+| FR12 | Copy locator | Copy a displayed XPath or CSS selector. | UI preview action implemented |
+| FR13 | Language selection | Support Python, Java and C# output. | UI selection present; generation planned |
+| FR14 | Framework selection | Support Selenium and Playwright output. | UI selection present; generation planned |
+| FR15 | Code generation | Generate code for the selected language and framework. | Preview only |
+| FR16 | Retry | Try alternative locator strategies when a suggestion is unsuitable. | Planned |
+| FR17 | Error handling | Explain invalid input and processing errors. | Planned for locator engine |
+| FR18 | History | Keep previous generations available. | Temporary preview history implemented |
+| FR19 | Persistent history | Keep history after a page reload or browser restart. | Planned |
+| FR20 | Export | Export locators and related code. | Planned |
+| FR21 | Element details | Show the target element's tag, attributes and text when available. | Planned |
+| FR22 | Live browser inspection | Inspect a live page and highlight its element. | Future browser integration |
+
+## 5. Supported Automation Output
+
+The planned combinations are:
+
+| Language | Framework |
 |---|---|
-| Complete HTML container | Parsed HTML structure |
-| Original XPath | Identified target element, if present |
-| Target element | Multiple XPath suggestions |
-| Target element | CSS selector suggestions |
-| Programming language | Language-specific automation code |
-| Automation framework | Selenium or Playwright code |
-| Error message | Alternative locator suggestions |
+| Python | Selenium |
+| Python | Playwright |
+| Java | Selenium |
+| Java | Playwright |
+| C# | Selenium |
+| C# | Playwright |
 
-## 5.1 Supported Automation Combinations
+The current interface allows language and framework selection and displays preview snippets. It does not yet generate verified, executable code.
 
-| Programming Language | Selenium | Playwright |
-|---|---|---|
-| Python | Yes | Yes |
-| Java | Yes | Yes |
-| C# | Yes | Yes |
+## 6. Example Input and Expected Result
 
-## 5.2 Example Output
-
-Suppose the user provides:
+Example HTML:
 
 ```html
 <div class="login-form">
-    <input id="username" type="text" name="username">
-    <button id="loginBtn">Login</button>
+  <input id="username" type="text" name="username">
+  <button id="loginBtn">Login</button>
 </div>
 ```
 
-Original XPath:
+Example original XPath:
 
 ```xpath
 /html/body/div/div[2]/button
 ```
 
-QyxPath should identify the button and suggest locators such as:
+Possible locator suggestions include:
 
 ```xpath
 //button[@id='loginBtn']
@@ -152,181 +143,130 @@ QyxPath should identify the button and suggest locators such as:
 //div[@class='login-form']//button[@id='loginBtn']
 ```
 
-CSS selector:
+Possible CSS selector:
 
 ```css
 button#loginBtn
 ```
 
-These are example suggestions. The application must validate each one against the supplied HTML before presenting it as a verified match.
+These are examples only. The future locator engine must check every suggestion against the actual HTML provided by the user before describing it as a verified match.
 
----
+## 7. Error Handling Requirements
 
-# 6. Error Handling and Retry Mechanism
+QyxPath should provide useful guidance for common situations.
 
-QyxPath should handle common problems instead of simply displaying technical errors.
-
-| Case | Situation | Expected Behaviour |
-|---|---|---|
-| Case 1 | Valid HTML and XPath | Identify the element and generate locators. |
-| Case 2 | Dynamic ID | Try stable attributes such as name, type and class. |
-| Case 3 | Multiple matching elements | Try parent-child or sibling relationships to make the locator more specific. |
-| Case 4 | Invalid XPath | Display an understandable XPath syntax error. |
-| Case 5 | Element not found | Check the supplied HTML and suggest alternative identification methods. |
-| Case 6 | Non-unique XPath | Generate a more specific XPath. |
-| Case 7 | Invalid HTML | Display a parsing warning and request corrected HTML if necessary. |
-| Case 8 | Empty input | Ask the user to provide the missing information. |
-| Case 9 | Three unsuccessful attempts | Ask the user to provide the actual error message. |
-| Case 10 | Unsupported language or framework | Display a clear message instead of generating incorrect code. |
-
-## 6.1 Retry Mechanism
-
-The retry process should work as follows:
-
-**Attempt 1:** Generate XPath using stable attributes such as ID, name, type and other available attributes.
-
-**Attempt 2:** If the first approach is unsuitable, try parent-child relationships, text and alternative attributes.
-
-**Attempt 3:** Try a different locator strategy using the available HTML structure.
-
-**After three unsuccessful attempts:** Ask the user to provide the error message.
-
-QyxPath should analyse the provided error and suggest another approach.
-
-**Important:** A successful XPath uniqueness check does not automatically mean the locator works on the live website. The actual webpage must also be checked when browser integration is available.
-
----
-
-# 7. Non-Functional Requirements
-
-These describe how the application should behave and how we should develop it.
-
-| Category | Requirement |
+| Situation | Expected behaviour |
 |---|---|
-| Usability | The interface should be simple enough for beginners. |
-| Performance | Locator generation should complete quickly for normal HTML inputs. |
-| Maintainability | Keep the code organised into separate files and modules. |
-| Reliability | Generated locators should be validated before being presented as successful. |
-| Scalability | Allow additional languages and automation frameworks in the future. |
-| Security | Safely process pasted HTML and avoid executing user-provided scripts. |
-| Readability | Use meaningful names for files, functions, variables and classes. |
-| Documentation | Maintain documentation explaining important files and functions. |
+| HTML is empty | Ask the user to provide HTML. |
+| Original XPath is empty | Ask the user to provide the XPath. |
+| HTML cannot be parsed | Explain the parsing problem. |
+| XPath syntax is invalid | Show a clear XPath error. |
+| Original XPath finds no element | Explain that the target was not found in the supplied HTML. |
+| Locator matches multiple elements | Explain the match count and try a more specific strategy. |
+| Locator matches no elements | Suggest another strategy or ask for more surrounding HTML. |
+| An attribute may be dynamic | Prefer other useful attributes or relationships where possible. |
+| Unsupported language/framework | Explain which combinations are supported. |
+| Three generation attempts fail | Ask the user to provide the actual error message for further analysis. |
+| Unexpected backend error | Show a friendly message without exposing internal details. |
+
+### 7.1 Planned Retry Strategy
+
+- **Attempt 1:** Try stable attributes such as ID, name, type, accessible labels or other useful attributes.
+- **Attempt 2:** Try a different combination of attributes, text or parent-child relationships.
+- **Attempt 3:** Try another suitable relationship-based or relative locator strategy.
+- **After three unsuccessful attempts:** Ask the user for the actual error message and use it to guide the next suggestion.
+
+The exact strategies will be refined during implementation. A unique match in the supplied HTML does not prove that a locator works on the live webpage.
+
+## 8. Non-Functional Requirements
+
+| Area | Requirement |
+|---|---|
+| Usability | Keep instructions and error messages understandable for beginners. |
+| Performance | Process normal-sized HTML inputs without unnecessary delay. |
+| Maintainability | Keep separate responsibilities in separate files and modules. |
+| Reliability | Validate generated locators before reporting a successful match. |
+| Security | Treat pasted HTML as data and do not execute scripts from it. |
+| Accessibility | Support keyboard focus and reduced-motion preferences. |
+| Readability | Use meaningful names, consistent formatting and useful comments. |
+| Responsiveness | Make the interface usable on desktop and smaller screens. |
+| Documentation | Explain the purpose of important files and features. |
 | Reusability | Avoid unnecessary duplicate code. |
-| Error Messages | Display errors in understandable language. |
 
----
+## 9. Application Scope
 
-# 8. Application Scope
+### 9.1 Current frontend milestone
 
-To avoid making the first version unnecessarily complicated, development will happen in stages.
+The current frontend includes:
 
-## 8.1 Version 1 – Core Application
+- Introductory screen.
+- Workspace for HTML and original XPath.
+- Results preview.
+- History view.
+- Guide view.
+- Settings view.
+- Light, dark and system appearance options.
+- Font-size and layout-density preferences.
+- Reduced-motion and high-contrast options.
+- Language and framework preferences.
+- Sample loading and preview interactions.
 
-The first version should include:
+The current result content is sample/preview content. The frontend is not yet connected to a real locator-generation engine.
 
-- HTML container input.
-- Original XPath input.
-- HTML parsing.
-- Target element identification.
-- Multiple XPath generation.
-- CSS selector generation.
-- Relative XPath generation.
-- Dynamic ID handling.
-- Locator syntax validation.
-- Locator uniqueness validation.
-- Copy functionality.
-- Programming language selection.
-- Automation framework selection.
-- Selenium and Playwright code generation.
-- Retry mechanism.
-- Common error handling.
+### 9.2 First functional backend milestone
 
-## 8.2 Version 2 – Additional Features
+The first backend milestone should focus on:
 
-After the core application works properly, we can introduce:
+- Receiving HTML and original XPath.
+- Validating required input.
+- Parsing HTML.
+- Identifying the target element.
+- Generating XPath and CSS suggestions.
+- Checking syntax and match count against the supplied HTML.
+- Returning structured results and understandable errors.
 
-- Locator history.
-- Export functionality.
-- Live webpage inspection.
-- Actual element highlighting.
-- Chrome extension integration.
-- More advanced error analysis.
-- Additional locator strategies.
+### 9.3 Later improvements
 
-**Scope clarification:** Version 1 will work with HTML and XPath supplied by the user. It will not directly inspect another website or guarantee that a locator works on the live page. That capability requires browser integration.
+After the core locator engine works, the project can add:
 
----
+- Automation code generation for all six combinations.
+- Retry and error-guided suggestions.
+- Persistent history.
+- Export.
+- Browser extension or bookmarklet integration.
+- Live webpage inspection and element highlighting.
 
-# 9. Development and Implementation Plan
+## 10. Acceptance Criteria
 
-We will build QyxPath one feature at a time.
+The first working locator-generation milestone will be ready for testing when:
 
-| Phase | Work | Expected Result |
-|---|---|---|
-| 1 | Requirements finalization | Approved SRS |
-| 2 | UI/UX planning | Basic wireframes and screen design |
-| 3 | Frontend development | Working website interface |
-| 4 | Flask backend development | Backend API structure |
-| 5 | HTML parsing | Ability to analyse supplied HTML |
-| 6 | XPath generation | Multiple XPath suggestions |
-| 7 | CSS generation | CSS selector suggestions |
-| 8 | Locator validation | Syntax and uniqueness results |
-| 9 | Code generation | Selenium and Playwright code |
-| 10 | Retry and error handling | Alternative locator suggestions |
-| 11 | History and export | Saved and downloadable results |
-| 12 | Documentation and review | Completed development milestone |
+1. The user can submit HTML and an original XPath.
+2. The backend can parse the supplied HTML.
+3. The target element can be identified when it exists in that HTML.
+4. The engine can generate more than one suitable locator where possible.
+5. XPath and CSS suggestions can be checked against the supplied HTML.
+6. Match counts are reported correctly.
+7. Invalid and missing inputs produce understandable errors.
+8. The frontend displays the backend response without losing the user's input.
 
----
+Code generation, persistent history, export and live browser integration have separate acceptance checks and are not required to claim that the first locator engine works.
 
-# 10. Acceptance Criteria
+## 11. Development Practices
 
-The first version will be considered ready for testing when:
+While building the project, I will:
 
-1. Users can paste HTML and an original XPath.
-2. The application can identify the target element when it exists in the supplied HTML.
-3. Multiple XPath suggestions are generated.
-4. CSS selectors are generated.
-5. The generated locators can be checked for syntax and uniqueness.
-6. Users can select Python, Java or C#.
-7. Users can select Selenium or Playwright.
-8. Appropriate automation code is generated.
-9. Invalid inputs and common errors are handled.
-10. The retry process works up to three attempts.
-11. The application provides understandable error messages.
-12. The main features have been documented.
+- Understand a feature before implementing it.
+- Use clear file, function and variable names.
+- Add comments where they explain intent or non-obvious logic.
+- Keep formatting consistent.
+- Separate UI code from locator-processing logic.
+- Handle expected errors.
+- Test changes before committing them.
+- Update documentation when the implementation changes.
+- Use meaningful Git commit messages.
 
----
+## 12. Development Principle
 
-# 11. Project Development Standards
+**Understand → Plan → Implement → Test → Review → Document → Commit.**
 
-Throughout development, we will maintain the following practices:
-
-- Use meaningful file, function, class and variable names.
-- Maintain consistent indentation and code formatting.
-- Add comments for important logic and processing steps.
-- Keep different responsibilities in separate modules.
-- Avoid unnecessary duplicate code.
-- Handle exceptions properly.
-- Maintain README.md and technical documentation.
-- Use Git for version control.
-- Make meaningful commits after completing features.
-- Verify functionality before pushing changes.
-- Keep private credentials and configuration outside source code.
-
----
-
-# 12. Future Development Direction
-
-QyxPath should eventually become a useful locator-generation assistant that helps automation testers spend less time writing and debugging XPath expressions.
-
-The initial goal is to make the tool work reliably with pasted HTML. Once that is achieved, we can expand it to support live webpage inspection, browser integration and more advanced automation features.
-
-**Our development principle:**
-
-Understand the requirement → Plan the solution → Implement → Verify → Review → Document → Commit.
-
----
-
-**End of SRS – Version 1.0**
-
-*This document describes the initial agreed requirements. Any additional features or changes will be recorded as the project develops.*
+This is a working specification. I will update it as I learn more and as the project moves from frontend previews to working backend features.
