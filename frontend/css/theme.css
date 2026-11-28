@@ -1,0 +1,75 @@
+ /* =========================================
+    QYXPATH THEME TOKENS
+    Light/dark colours, typography families,
+    surfaces, borders, shadows and accessibility overrides.
+    ========================================= */
+ :root {
+  color-scheme: light;
+  --font-primary: "Oregano", cursive;
+  --font-heading: "Tangerine", cursive;
+  --font-emphasis: "Quintessential", serif;
+  --font-code: "DM Mono", monospace;
+  --bg: #f7e6e2;
+  --bg-deep: #f2d6d1;
+  --surface: rgba(255, 249, 247, 0.97);
+  --surface-solid: #fffdfc;
+  --surface-soft: #f7e2de;
+  --text: #321817;
+  --text-2: #633b38;
+  --muted: #76514e;
+  --line: rgba(123, 36, 29, 0.18);
+  --line-strong: rgba(123, 36, 29, 0.32);
+  --accent: #bd3028;
+  --accent-deep: #891f1a;
+  --accent-soft: #f8d8d2;
+  --blue: #8a3830;
+  --blue-soft: #f0d7d2;
+  --green: #216146;
+  --shadow: 0 22px 70px rgba(93, 34, 28, 0.14);
+  --shadow-small: 0 8px 28px rgba(93, 34, 28, 0.09);
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #090a0d;
+  --bg-deep: #111216;
+  --surface: rgba(25, 26, 30, 0.97);
+  --surface-solid: #1b1c21;
+  --surface-soft: #292a30;
+  --text: #fff8f6;
+  --text-2: #e3d4d1;
+  --muted: #bda9a5;
+  --line: rgba(255, 230, 224, 0.15);
+  --line-strong: rgba(255, 230, 224, 0.3);
+  --accent: #ff7468;
+  --accent-deep: #ffaaa1;
+  --accent-soft: #412322;
+  --blue: #d99a91;
+  --blue-soft: #382321;
+  --green: #91dfaf;
+  --shadow: 0 24px 75px rgba(0, 0, 0, 0.5);
+  --shadow-small: 0 9px 30px rgba(0, 0, 0, 0.32);
+}
+
+html.reduce-motion *,
+html.reduce-motion *::before,
+html.reduce-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  scroll-behavior: auto !important;
+  transition-duration: 0.01ms !important;
+}
+
+html.high-contrast {
+  --text: #240b09;
+  --text-2: #4a211d;
+  --muted: #60302b;
+  --line: rgba(65, 16, 12, 0.4);
+}
+
+html[data-theme="dark"].high-contrast {
+  --text: #ffffff;
+  --text-2: #fff0ed;
+  --muted: #f3d4cf;
+  --line: rgba(255, 239, 235, 0.44);
+}

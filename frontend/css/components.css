@@ -1,0 +1,1173 @@
+/* Shared component and typography rules */
+.qp-mark {
+  width: 120px;
+  height: 96px;
+  font-family: var(--font-heading);
+  font-size: 2.4rem;
+  font-weight: 700;
+  letter-spacing: normal;
+}
+.letter-q,
+.letter-p {
+  z-index: 2;
+}
+.letter-q {
+  left: 0;
+}
+.letter-p {
+  right: 0;
+}
+
+button {
+  border: 0;
+}
+.icon-button {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--text);
+  font-size: 1.1rem;
+}
+.wordmark {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font: 800 1.12rem var(--font-heading);
+}
+.brand-mascot-logo {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  background: var(--accent-soft);
+  overflow: hidden;
+}
+.brand-mascot-logo img {
+  width: 34px;
+  height: 34px;
+  transform: scale(1.2);
+}
+.nav-link {
+  color: var(--text-2);
+  background: transparent;
+  border-radius: 9px;
+  padding: 10px 12px;
+  font-size: 0.8rem;
+}
+.nav-link:hover,
+.nav-link.active {
+  background: var(--surface-soft);
+  color: var(--text);
+}
+.nav-count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 17px;
+  height: 17px;
+  padding: 0 4px;
+  border-radius: 8px;
+  background: var(--accent-soft);
+  color: var(--accent-deep);
+  font-size: 0.62rem;
+}
+.eyebrow {
+  color: var(--accent-deep);
+  font-size: 0.67rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.eyebrow-dot {
+  width: 7px;
+  height: 7px;
+  background: var(--accent);
+  border-radius: 50%;
+  box-shadow: 0 0 0 4px var(--accent-soft);
+}
+.step-pill,
+.format-tag {
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+  font-weight: 800;
+  color: var(--muted);
+  border: 1px solid var(--line);
+  padding: 7px 10px;
+  border-radius: 30px;
+}
+.panel-icon {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
+  font: 700 0.85rem "DM Mono";
+}
+.html-icon {
+  background: var(--accent-soft);
+  color: var(--accent-deep);
+}
+.xpath-icon {
+  background: var(--blue-soft);
+  color: var(--blue);
+}
+.check-icon {
+  background: rgba(130, 148, 123, 0.16);
+  color: var(--green);
+}
+.text-button {
+  padding: 0;
+  color: var(--accent-deep);
+  background: transparent;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 12px 17px;
+  border-radius: 11px;
+  font-size: 0.8rem;
+  font-weight: 750;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.button:hover {
+  transform: translateY(-2px);
+}
+.button-primary {
+  color: #ffffff;
+  background: linear-gradient(135deg, var(--accent), var(--accent-deep));
+  box-shadow: 0 8px 20px rgba(89, 29, 173, 0.28);
+}
+.button-quiet {
+  color: var(--text-2);
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+.button-small {
+  padding: 9px 12px;
+  font-size: 0.7rem;
+}
+.begin-button {
+  padding: 14px 21px;
+  font-size: 0.86rem;
+}
+.action-buttons .button,
+#load-sample {
+  font-family: var(--font-emphasis);
+  font-weight: 400;
+}
+.action-buttons .button {
+  font-size: 0.9rem;
+}
+#load-sample {
+  font-size: 0.82rem;
+}
+.quality-tag {
+  color: var(--green);
+  font-size: 0.68rem;
+}
+.history-entry {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 14px;
+  border-bottom: 1px solid var(--line);
+}
+.history-entry code {
+  font: 0.72rem "DM Mono";
+  color: var(--text-2);
+  overflow-wrap: anywhere;
+}
+.history-entry small {
+  display: block;
+  color: var(--muted);
+  margin-top: 5px;
+}
+.toast {
+  position: fixed;
+  z-index: 70;
+  bottom: 25px;
+  left: 50%;
+  transform: translate(-50%, 20px);
+  opacity: 0;
+  pointer-events: none;
+  padding: 11px 16px;
+  border-radius: 12px;
+  background: var(--surface-solid);
+  color: var(--text);
+  border: 1px solid var(--line-strong);
+  box-shadow: var(--shadow);
+  font-size: 0.78rem;
+  transition: 0.25s;
+}
+.toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+.loader-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(9, 20, 34, 0.42);
+  backdrop-filter: blur(14px);
+}
+.loader-card {
+  width: min(390px, 100%);
+  padding: 25px 28px 22px;
+  text-align: center;
+  border: 1px solid var(--line-strong);
+  border-radius: 25px;
+  background: var(--surface-solid);
+  box-shadow: var(--shadow);
+  animation: loaderEnter 0.35s both;
+}
+.loader-art-wrap {
+  width: 155px;
+  height: 125px;
+  margin: auto auto 6px;
+  position: relative;
+}
+.loader-art-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  animation: capyBob 2.7s ease-in-out infinite;
+}
+.loader-spark {
+  position: absolute;
+  color: var(--accent);
+  animation: twinkle 2s infinite;
+}
+.spark-a {
+  top: 12px;
+  right: 14px;
+}
+.spark-b {
+  bottom: 18px;
+  left: 12px;
+}
+.loader-mood {
+  color: var(--accent-deep);
+  font-size: 0.66rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-weight: 800;
+}
+.loader-card h2 {
+  margin: 9px 0 5px;
+  font: 800 1.25rem var(--font-heading);
+}
+.loader-card p {
+  color: var(--text-2);
+  font-size: 0.8rem;
+  margin: 0;
+}
+.loader-track {
+  height: 6px;
+  margin: 22px 0 8px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--surface-soft);
+}
+.loader-track span {
+  display: block;
+  height: 100%;
+  width: 0;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--accent), var(--blue));
+  transition: width 0.12s;
+}
+.loader-foot {
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: 0.66rem;
+}
+.loader-react {
+  margin-top: 19px;
+  color: var(--accent-deep);
+  background: transparent;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+@keyframes capyBob {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-2deg);
+  }
+  50% {
+    transform: translateY(-7px) rotate(2deg);
+  }
+}
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+}
+@keyframes loaderEnter {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* =========================================
+   QYXPATH TYPOGRAPHY — REFINED FONT SYSTEM
+   Tangerine: main display titles and brand
+   Quintessential: selected labels and action controls
+   Oregano: interface and supporting text
+   DM Mono: code and locators
+   ========================================= */
+
+/* Oregano for normal interface text */
+body,
+button,
+input,
+select,
+.settings-tab,
+.nav-link,
+.text-button,
+.loader-card,
+.toast {
+  font-family: var(--font-primary);
+}
+
+/* Keep display type separate from supporting interface copy. */
+.intro-wordmark,
+.wordmark,
+.intro-copy h1,
+.workspace-heading h1,
+.results-heading h1,
+.page-heading h1,
+.loader-card h2 {
+  font-family: var(--font-heading);
+  font-weight: 400;
+  font-style: normal;
+  letter-spacing: 0;
+  word-spacing: normal;
+  font-kerning: normal;
+  line-height: 0.98;
+  text-wrap: balance;
+}
+
+/* Hero title: larger script with natural spacing */
+.intro-copy h1 {
+  font-size: clamp(3.5rem, 6.2vw, 5.4rem);
+  line-height: 0.92;
+  letter-spacing: 0;
+  margin: 19px 0 24px;
+}
+
+.intro-copy h1 em {
+  font-style: normal;
+  letter-spacing: 0;
+}
+
+/* Workspace and page titles */
+.workspace-heading h1,
+.results-heading h1,
+.page-heading h1 {
+  font-size: clamp(2.8rem, 4vw, 3.6rem);
+  line-height: 0.95;
+  letter-spacing: 0;
+  margin: 7px 0 12px;
+}
+
+/* Brand wordmarks */
+.intro-wordmark {
+  font-size: 3rem;
+  line-height: 0.9;
+  letter-spacing: 0;
+}
+
+.intro-brand.brand-settled .intro-wordmark {
+  font-size: 2.25rem;
+}
+
+.wordmark {
+  font-size: 2.3rem;
+  line-height: 0.9;
+}
+
+/* Keep smaller section headings readable in Oregano */
+h2,
+h3,
+h4,
+.panel-title h2,
+.code-panel-head h2,
+.guide-card h2,
+.guide-note h2,
+.settings-pane h2,
+.about-card strong {
+  font-family: var(--font-primary);
+  font-weight: 400;
+  letter-spacing: normal;
+  line-height: 1.35;
+}
+
+/* Loader heading is a display title */
+.loader-card h2 {
+  font-size: 2.6rem;
+  line-height: 0.95;
+  letter-spacing: 0;
+  margin: 9px 0 10px;
+}
+
+/* Responsive title sizing */
+@media (max-width: 650px) {
+  .intro-copy h1 {
+    font-size: clamp(3rem, 12vw, 4rem);
+    line-height: 0.94;
+  }
+
+  .workspace-heading h1,
+  .results-heading h1,
+  .page-heading h1 {
+    font-size: clamp(2.5rem, 10vw, 3.1rem);
+    line-height: 0.98;
+  }
+
+  .intro-wordmark {
+    font-size: 2.7rem;
+  }
+
+  .intro-brand.brand-settled .intro-wordmark {
+    font-size: 2rem;
+  }
+
+  .wordmark {
+    font-size: 2rem;
+  }
+}
+
+/* Preserve technical/editor typography */
+pre,
+pre *,
+code,
+textarea,
+.line-numbers,
+.xpath-prefix,
+.locator-code,
+.code-output,
+.history-entry code {
+  font-family: var(--font-code);
+}
+
+/* Smooth, consistent interactions without changing layout dimensions */
+button,
+a,
+.panel,
+.guide-card,
+.target-card,
+.settings-tab,
+.theme-options button,
+.icon-button,
+.nav-link,
+.button,
+.text-button,
+.intro-image-caption {
+  transition: color 260ms ease, background-color 260ms ease,
+    border-color 260ms ease, box-shadow 320ms ease,
+    transform 320ms cubic-bezier(0.2, 0.8, 0.2, 1), opacity 320ms ease;
+}
+
+.panel,
+.guide-card,
+.target-card {
+  will-change: transform;
+}
+
+.panel:hover,
+.guide-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow);
+}
+
+.button:hover,
+.icon-button:hover,
+.nav-link:hover,
+.settings-tab:hover {
+  transform: translateY(-2px);
+}
+
+.button:active,
+.icon-button:active {
+  transform: translateY(0) scale(0.97);
+}
+
+/* Friendly focus state */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Capybara image: soft organic bubble silhouette + slow float */
+.intro-art {
+  isolation: isolate;
+}
+
+.intro-art::before,
+.intro-art::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  z-index: 0;
+  border-radius: 50%;
+  filter: blur(1px);
+}
+
+.intro-art::before {
+  width: 92px;
+  height: 92px;
+  top: 4%;
+  right: 7%;
+  background: radial-gradient(
+    circle at 35% 35%,
+    rgba(255, 255, 255, 0.72),
+    rgba(255, 255, 255, 0.08) 68%
+  );
+  animation: qyxCloudFloat 8s ease-in-out infinite;
+}
+
+.intro-art::after {
+  width: 58px;
+  height: 58px;
+  bottom: 10%;
+  left: 2%;
+  background: radial-gradient(
+    circle at 35% 35%,
+    rgba(255, 255, 255, 0.55),
+    rgba(255, 255, 255, 0.06) 70%
+  );
+  animation: qyxCloudFloat 10s ease-in-out infinite reverse;
+}
+
+.intro-scene {
+  border-radius: 42% 58% 48% 52% / 45% 42% 58% 55%;
+  animation: qyxImageFloat 7s ease-in-out infinite;
+  transition: clip-path 1.25s cubic-bezier(0.77, 0, 0.18, 1), opacity 0.7s 0.2s,
+    transform 1.3s cubic-bezier(0.2, 0.8, 0.2, 1), border-radius 1.4s ease,
+    filter 500ms ease;
+}
+
+.intro-art.image-revealed .intro-scene {
+  filter: drop-shadow(0 28px 32px rgba(80, 49, 38, 0.22));
+}
+
+.intro-art.image-revealed:hover .intro-scene {
+  border-radius: 54% 46% 43% 57% / 51% 44% 56% 49%;
+  transform: translateY(-5px) scale(1.015);
+}
+
+.painted-backdrop {
+  animation: qyxBackdropDrift 12s ease-in-out infinite;
+}
+
+.intro-image-caption {
+  backdrop-filter: blur(12px);
+  box-shadow: 0 8px 24px rgba(70, 45, 35, 0.09);
+}
+
+.intro-art.image-revealed .intro-image-caption {
+  animation: qyxCaptionFloat 5s ease-in-out 1.2s infinite;
+}
+
+/* Floating cloud and image motion */
+@keyframes qyxImageFloat {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -8px;
+  }
+}
+
+@keyframes qyxCloudFloat {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.72;
+  }
+  50% {
+    transform: translate3d(9px, -13px, 0) scale(1.08);
+    opacity: 1;
+  }
+}
+
+@keyframes qyxBackdropDrift {
+  0%,
+  100% {
+    border-radius: 44% 56% 39% 61% / 50% 40% 60% 50%;
+  }
+  50% {
+    border-radius: 51% 49% 47% 53% / 43% 53% 47% 57%;
+  }
+}
+
+@keyframes qyxCaptionFloat {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -4px;
+  }
+}
+
+/* Reduced-motion preference remains respected */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Final display-font spacing correction */
+.intro-wordmark,
+.wordmark,
+.intro-copy h1,
+.workspace-heading h1,
+.results-heading h1,
+.page-heading h1,
+.loader-card h2 {
+  letter-spacing: 0 !important;
+  word-spacing: normal;
+  font-kerning: normal;
+  font-variant-ligatures: common-ligatures;
+  text-transform: none;
+}
+
+/* =========================================
+   QYXPATH VISUAL POLISH — SCREENSHOT PASS
+   ========================================= */
+
+/* Oregano: improve readability without changing layout sizing */
+body,
+button,
+input,
+select,
+.settings-tab,
+.nav-link,
+.text-button,
+.loader-card,
+.toast,
+.hero-description,
+.hero-points,
+.workspace-heading p,
+.results-heading p,
+.page-heading p,
+.panel-title p,
+.target-card p,
+.target-card strong,
+.xpath-hint,
+.privacy-note,
+.check-list li,
+.preview-disclaimer,
+.code-footer,
+.footer,
+.intro-bottom {
+  font-family: var(--font-primary);
+  font-weight: 400;
+  letter-spacing: 0.012em;
+  line-height: 1.55;
+  font-synthesis: weight;
+}
+
+/* Keep display headings evenly spaced and readable with Quintessential. */
+.intro-copy h1,
+.workspace-heading h1,
+.results-heading h1,
+.page-heading h1,
+.intro-wordmark,
+.wordmark,
+.loader-card h2 {
+  font-family: var(--font-heading);
+  font-weight: 400;
+  letter-spacing: normal;
+  word-spacing: normal;
+  font-kerning: normal;
+  line-height: 1.12;
+  font-synthesis: weight;
+  text-wrap: pretty;
+}
+
+/* Hero: elegant script, but enough breathing room between words */
+.intro-copy h1 {
+  font-size: clamp(3.35rem, 5.1vw, 4.65rem);
+  line-height: 1.08;
+  word-spacing: normal;
+  letter-spacing: normal;
+  margin: 19px 0 23px;
+}
+
+.intro-copy h1 em {
+  font-style: normal;
+  word-spacing: normal;
+}
+
+/* Workspace / Results titles */
+.workspace-heading h1,
+.results-heading h1,
+.page-heading h1 {
+  font-size: clamp(2.5rem, 3.5vw, 3.2rem);
+  line-height: 1.12;
+  word-spacing: normal;
+  margin: 7px 0 10px;
+}
+
+/* Brand script should stay compact and legible */
+.intro-wordmark {
+  font-size: 2.8rem;
+  line-height: 1.05;
+  word-spacing: normal;
+}
+
+.intro-brand.brand-settled .intro-wordmark {
+  font-size: 2.05rem;
+}
+
+.wordmark {
+  font-size: 2.05rem;
+  line-height: 1.05;
+  word-spacing: normal;
+}
+
+.loader-card h2 {
+  font-size: 2.25rem;
+  line-height: 1.1;
+  word-spacing: normal;
+}
+
+/* Keep interface subheadings in Oregano, with a clearer weight */
+.panel-title h2,
+.code-panel-head h2,
+.guide-card h2,
+.guide-note h2,
+.settings-pane h2,
+.about-card strong,
+.target-card strong {
+  font-family: var(--font-primary);
+  font-weight: 400;
+  letter-spacing: 0.015em;
+  line-height: 1.45;
+}
+
+/* Image stage: true oval frame, entire source image visible */
+.intro-art {
+  width: 100%;
+  max-width: 660px;
+  height: auto;
+  min-height: 0;
+  aspect-ratio: 3 / 2;
+  justify-self: center;
+  align-self: center;
+  isolation: isolate;
+}
+
+.intro-scene {
+  display: block;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 50%;
+  clip-path: none !important;
+  -webkit-mask-image: none !important;
+  mask-image: none !important;
+  overflow: hidden;
+  filter: drop-shadow(0 24px 34px rgba(28, 42, 64, 0.24));
+  transform: scale(1.015);
+}
+
+.intro-art.image-revealed .intro-scene {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.intro-art.image-revealed:hover .intro-scene {
+  border-radius: 50%;
+  transform: translateY(-4px) scale(1.012);
+}
+
+/* Oval halo behind the image — layered glow, not a polygon */
+.painted-backdrop {
+  inset: 2% 0 0;
+  border-radius: 50%;
+  transform: scale(1.035);
+  background: radial-gradient(
+      ellipse at 30% 18%,
+      rgba(255, 219, 190, 0.36),
+      transparent 42%
+    ),
+    linear-gradient(135deg, rgba(189, 128, 95, 0.82), rgba(117, 141, 162, 0.92));
+  box-shadow: 0 0 0 8px rgba(146, 176, 207, 0.1),
+    0 0 36px rgba(117, 141, 162, 0.24), 0 24px 75px rgba(0, 0, 0, 0.18);
+  animation: qyxOvalGlow 7s ease-in-out infinite;
+}
+
+html[data-theme="dark"] .painted-backdrop {
+  background: radial-gradient(
+      ellipse at 30% 18%,
+      rgba(213, 161, 141, 0.26),
+      transparent 42%
+    ),
+    linear-gradient(135deg, rgba(64, 91, 121, 0.92), rgba(35, 58, 83, 0.96));
+  box-shadow: 0 0 0 8px rgba(145, 179, 212, 0.08),
+    0 0 42px rgba(93, 143, 190, 0.22), 0 26px 80px rgba(0, 0, 0, 0.34);
+}
+
+/* Keep the curtain aligned to the oval */
+.curtain-panel {
+  inset: 0;
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+/* A little glassy bubble on the caption */
+.intro-image-caption {
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.14);
+  backdrop-filter: blur(16px) saturate(1.2);
+  font-weight: 600;
+}
+
+/* Soft glow behind modal / loader pop-up */
+.loader-card {
+  position: relative;
+  isolation: isolate;
+  border-radius: 28px;
+  box-shadow: 0 22px 70px rgba(0, 0, 0, 0.24),
+    0 0 0 1px rgba(255, 255, 255, 0.06), 0 0 42px rgba(117, 141, 162, 0.16);
+  animation: qyxPopupIn 520ms cubic-bezier(0.18, 0.85, 0.25, 1.15) both;
+}
+
+.loader-card::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -12px;
+  border-radius: 34px;
+  background: radial-gradient(
+    ellipse,
+    rgba(117, 141, 162, 0.18),
+    transparent 70%
+  );
+  filter: blur(18px);
+  opacity: 0.85;
+  animation: qyxPopupAura 4s ease-in-out infinite;
+}
+
+html[data-theme="dark"] .loader-card {
+  box-shadow: 0 25px 80px rgba(0, 0, 0, 0.42),
+    0 0 0 1px rgba(145, 179, 212, 0.09), 0 0 48px rgba(93, 143, 190, 0.2);
+}
+
+/* Subtle elevation and glow for interactive cards */
+.panel,
+.guide-card,
+.target-card,
+.button,
+.icon-button,
+.nav-link,
+.settings-tab {
+  transition: transform 360ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 360ms ease, border-color 260ms ease, background-color 260ms ease,
+    color 260ms ease;
+}
+
+.panel:hover,
+.guide-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow), 0 0 24px rgba(117, 141, 162, 0.08);
+}
+
+.button-primary:hover {
+  box-shadow: 0 12px 28px rgba(77, 119, 159, 0.3),
+    0 0 24px rgba(117, 141, 162, 0.18);
+}
+
+@keyframes qyxOvalGlow {
+  0%,
+  100% {
+    box-shadow: 0 0 0 8px rgba(146, 176, 207, 0.08),
+      0 0 32px rgba(117, 141, 162, 0.18), 0 24px 75px rgba(0, 0, 0, 0.18);
+  }
+  50% {
+    box-shadow: 0 0 0 11px rgba(146, 176, 207, 0.12),
+      0 0 48px rgba(117, 141, 162, 0.28), 0 28px 85px rgba(0, 0, 0, 0.2);
+  }
+}
+
+@keyframes qyxPopupIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes qyxPopupAura {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+}
+
+/* Mobile: preserve comfortable word spacing without overflow */
+@media (max-width: 650px) {
+  .intro-copy h1 {
+    font-size: clamp(3rem, 11vw, 3.8rem);
+    line-height: 1.08;
+    word-spacing: 0.12em;
+  }
+
+  .workspace-heading h1,
+  .results-heading h1,
+  .page-heading h1 {
+    font-size: clamp(2.35rem, 9vw, 2.9rem);
+    word-spacing: 0.1em;
+  }
+
+  .intro-art {
+    width: min(100%, 520px);
+    aspect-ratio: 3 / 2;
+  }
+
+  .intro-wordmark {
+    font-size: 2.5rem;
+  }
+
+  .intro-brand.brand-settled .intro-wordmark {
+    font-size: 1.9rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .painted-backdrop,
+  .loader-card,
+  .loader-card::before {
+    animation: none !important;
+  }
+}
+.qp-mark {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.qp-capybara {
+  width: 60px;
+  height: 54px;
+  object-fit: contain;
+  display: inline-block;
+  vertical-align: middle;
+  filter: drop-shadow(0 3px 8px rgba(189, 128, 95, 0.25));
+  animation: capyLogoFloat 3s ease-in-out infinite;
+}
+
+@keyframes capyLogoFloat {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-2deg);
+  }
+  50% {
+    transform: translateY(-3px) rotate(2deg);
+  }
+}
+/* Tangerine is used for brand and main display headings; Quintessential
+   distinguishes navigation and short component labels. */
+.intro-wordmark,
+.wordmark,
+.footer > span:first-child,
+.intro-bottom > span:first-child {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-style: normal;
+  letter-spacing: 0;
+  word-spacing: normal;
+  line-height: 1.15;
+  font-kerning: normal;
+}
+
+.nav-link,
+.target-card strong,
+.panel-title h2,
+.code-panel-head h2,
+.result-label,
+.loader-card h2 {
+  font-family: var(--font-emphasis);
+  font-weight: 400;
+  font-style: normal;
+  letter-spacing: 0;
+  word-spacing: normal;
+  line-height: 1.25;
+  font-kerning: normal;
+}
+
+.intro-wordmark {
+  font-size: 2.5rem;
+  line-height: 1;
+}
+
+.wordmark {
+  font-size: 2.05rem;
+}
+
+.intro-brand.brand-settled .intro-wordmark {
+  font-size: 1.85rem;
+  line-height: 1;
+}
+
+.intro-brand.brand-settled .qp-mark {
+  width: 100px;
+  height: 68px;
+  font-size: 1.45rem;
+}
+
+.intro-brand.brand-settled .qp-capybara {
+  width: 72px;
+  height: 66px;
+  animation: none;
+}
+
+.intro-brand.brand-settled .letter-q {
+  left: 2px;
+}
+
+.intro-brand.brand-settled .letter-p {
+  right: 2px;
+}
+
+.nav-link {
+  font-size: 0.82rem;
+  white-space: nowrap;
+}
+
+.target-card strong {
+  font-size: 0.95rem;
+  line-height: 1.25;
+}
+
+.panel-title h2,
+.code-panel-head h2 {
+  font-size: 1.05rem;
+  line-height: 1.25;
+}
+
+.result-label {
+  font-size: 0.88rem;
+  font-weight: 600;
+  letter-spacing: 0.025em;
+  line-height: 1.3;
+}
+
+.results-heading .section-kicker {
+  color: var(--accent-deep);
+  font-family: var(--font-heading);
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.025em;
+  line-height: 1.15;
+}
+
+.footer > span:first-child,
+.intro-bottom > span:first-child {
+  font-size: 1.4rem;
+  line-height: 1.15;
+}
+
+@media (max-width: 650px) {
+  .wordmark {
+    font-size: 1.25rem;
+    gap: 5px;
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+  .intro-wordmark {
+    font-size: 2.25rem;
+  }
+
+  .intro-brand.brand-settled .intro-wordmark {
+    font-size: 1.7rem;
+  }
+
+  .intro-brand.brand-settled .qp-mark {
+    width: 88px;
+    height: 62px;
+  }
+
+  .intro-brand.brand-settled .qp-capybara {
+    width: 64px;
+    height: 58px;
+  }
+
+  .nav-link {
+    font-size: 0.75rem !important;
+    padding: 9px 5px !important;
+  }
+
+  .footer > span:first-child,
+  .intro-bottom > span:first-child {
+    font-size: 1.25rem;
+  }
+}
+#loader-capybara {
+  transition: opacity 220ms ease, transform 300ms ease;
+}
+
+#loader-capybara.reacting {
+  transform: scale(1.12) rotate(-5deg);
+  opacity: 0.65;
+}
+
+.loader-react {
+  cursor: pointer;
+  transition: transform 220ms ease, color 220ms ease;
+}
+
+.loader-react:hover {
+  transform: translateY(-2px);
+  color: var(--accent);
+}
