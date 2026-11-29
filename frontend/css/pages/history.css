@@ -1,0 +1,33 @@
+#view-history .page-heading {
+  padding-bottom: 20px;
+}
+
+#view-history .history-panel {
+  flex: 1 1 0;
+  min-height: 0;
+  min-width: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+#view-history .history-entry {
+  min-width: 0;
+}
+
+#view-history .history-entry code {
+  overflow-wrap: anywhere;
+}
+
+#view-history .empty-state-mascot {
+  width: 112px;
+  height: 92px;
+  object-fit: contain;
+}
+
+@media (min-width: 651px) {
+  #view-history.active {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+}

@@ -1,0 +1,70 @@
+<section class="view" id="view-results">
+  <div class="results-heading">
+    <div>
+      <h1 class="results-title">YOUR LOCATOR IDEAS</h1>
+      <p>
+        This is sample presentation data only. The locator engine will be
+        connected in a later backend step.
+      </p>
+    </div>
+    <button class="button button-quiet button-small" id="back-to-input">
+      ← Back to input
+    </button>
+  </div>
+  <div class="result-grid">
+    <article class="panel result-main">
+      <div class="result-topline">
+        <span>Preview only — no backend validation</span>
+      </div>
+      <div class="result-label">SUGGESTED XPATH</div>
+      <div class="locator-code" id="result-xpath">//input[@id='email']</div>
+      <div class="result-actions">
+        <button
+          class="text-button copy-locator"
+          data-copy-target="result-xpath"
+        >
+          ▣ Copy XPath
+        </button>
+        <span class="quality-tag">Stable attribute · example</span>
+      </div>
+      <div class="result-divider"></div>
+      <div class="result-label">CSS SELECTOR EXAMPLE</div>
+      <div class="locator-code secondary-code" id="result-css">#email</div>
+      <div class="result-actions">
+        <button
+          class="text-button copy-locator"
+          data-copy-target="result-css"
+        >
+          ▣ Copy CSS
+        </button>
+      </div>
+    </article>
+  </div>
+  <details class="panel code-panel">
+    <summary class="code-panel-summary">
+      <div>
+        <div class="section-kicker">READY FOR YOUR TEST</div>
+        <h2>Code snippet preview</h2>
+      </div>
+      <span class="code-disclosure-icon" aria-hidden="true">⌄</span>
+    </summary>
+    <div class="code-panel-content">
+      <div class="code-controls">
+        <select id="language-select" aria-label="Code language">
+          <option value="python">Python</option>
+          <option value="java">Java</option>
+          <option value="csharp">C#</option>
+        </select>
+        <select id="framework-select" aria-label="Automation framework">
+          <option value="selenium">Selenium</option>
+          <option value="playwright">Playwright</option>
+        </select>
+      </div>
+      <pre class="code-output"><code id="generated-code"># Preview only — code generation will be connected later.</code></pre>
+      <div class="code-footer">
+        <span>Example snippet · not executable yet</span>
+        <button class="text-button" id="copy-code">▣ Copy code</button>
+      </div>
+    </div>
+  </details>
+</section>

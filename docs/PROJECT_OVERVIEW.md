@@ -1,121 +1,102 @@
-# QyxPath — Project Overview
+# QyxPath Frontend — Project Overview
 
-## 1. What is QyxPath?
+## 1. What this frontend is
 
-QyxPath is a web-based locator assistant that I am building to help software testers work with XPath and CSS selectors.
+QyxPath is a browser interface for a locator-assistance workflow. A user provides an HTML context block and the original XPath for a target element. The interface then presents a locator-result screen and a code-snippet preview.
 
-When writing Selenium or Playwright tests, finding a stable locator can take time. A locator copied directly from browser DevTools may be long, difficult to maintain, or dependent on an attribute that changes.
+**Current implementation status:** this is a frontend preview, not a working locator engine. The JavaScript explicitly labels the result and generated code as preview-only. It does not parse the supplied HTML, validate XPath, count matches, test uniqueness, or call a backend.
 
-QyxPath is intended to make that work easier. The user provides a section of HTML and the original XPath for the target element. The application will then suggest alternative locators and, later, generate automation code.
+The current flow is:
 
-I am building this project step by step so I can understand how the frontend, backend, HTML parsing and locator-generation logic work together.
+1. Intro screen
+2. Workspace: enter HTML and original XPath
+3. Loading animation
+4. Results preview
+5. History, Guide, or Settings as needed
 
-## 2. The Problem I Want to Solve
+## 2. Main screens
 
-Testers may run into problems such as:
-
-- Long XPath expressions copied from DevTools.
-- IDs or other attributes that change between page loads.
-- One locator matching more than one element.
-- Locators that depend too much on the page structure.
-- Time spent creating and checking selectors manually.
-
-QyxPath aims to help by suggesting simpler locator options and checking them against the HTML supplied by the user.
-
-## 3. Main Workflow
-
-The planned workflow is:
-
-1. Paste the HTML around the element.
-2. Paste the original XPath copied from DevTools.
-3. Let QyxPath identify the target element in the supplied HTML.
-4. Generate alternative XPath expressions and CSS selectors.
-5. Check locator syntax and how many elements each locator matches.
-6. Choose a locator.
-7. Select a programming language and automation framework.
-8. Generate a code example for the selected combination.
-
-The first version works with the HTML provided by the user. It does not inspect a live website by itself.
-
-## 4. Who May Find It Useful?
-
-- People learning Selenium or Playwright.
-- Manual testers moving towards automation.
-- Automation testers who work with XPath regularly.
-- QA engineers who want to compare locator options.
-- Developers who write browser automation tests.
-
-## 5. Technology
-
-| Area | Technology | How it is used |
+| Screen | Main purpose | Current behavior |
 |---|---|---|
-| Frontend structure | HTML | Application screens and input fields |
-| Frontend styling | CSS | Layout, themes, typography and responsive behaviour |
-| Frontend behaviour | Vanilla JavaScript | Navigation, settings and workspace interactions |
-| Backend | Python and Flask | Planned API and application processing |
-| HTML and XPath processing | lxml | Planned HTML parsing and XPath evaluation |
-| Version control | Git and GitHub | Track development and changes |
-| Automated testing | Pytest and Playwright | Planned testing in a separate test project |
+| Intro | Introduce QyxPath | Animated brand/scene reveal; theme toggle; “Let's begin” opens the app |
+| Workspace | Collect HTML and original XPath | Text areas, line numbers, character count, sample input, clear input, preview generation |
+| Results | Show a locator and code example | Displays the entered XPath, derives a simple `#id` CSS example only when the XPath contains an `@id` predicate, and shows language/framework-specific sample code |
+| History | Reopen recent previews | In-memory list for the current page session, limited to 15 entries |
+| Guide | Explain the intended workflow | Static instructions and an explicit note that validation is not yet connected |
+| Settings | Change appearance/accessibility/workspace preferences | Theme, font size, density, motion, contrast, default code language/framework, and clear-session-history control |
 
-The application is being developed in Python, but the automation snippets are planned for Python, Java and C#.
+The Results screen is a separate `.view` section in the main document. It is not a top-navigation item; users reach it from the Workspace action.
 
-## 6. Supported Automation Combinations
+## 3. Current limitations
 
-| Language | Selenium | Playwright |
-|---|---:|---:|
-| Python | Planned | Planned |
-| Java | Planned | Planned |
-| C# | Planned | Planned |
+- No XPath or CSS parser/engine is present in the supplied frontend JavaScript.
+- No HTML DOM parsing or matching is performed on the pasted HTML.
+- No server request, Flask API call, authentication, or account system is implemented in the supplied frontend code.
+- The CSS result is only a simple ID-based example; otherwise a placeholder is shown.
+- Code snippets are illustrative text, not guaranteed executable output.
+- History is held in a JavaScript array and is not persisted to localStorage.
+- The frontend does not inspect a live website or browser DOM.
 
-These are intended output combinations. They are not yet connected to a working code-generation backend.
+## 4. Technology and structure
 
-## 7. Current Development Status — 29 November 2026
+The supplied `index.html` is a Flask/Jinja-style template: it uses `{% include %}` statements and `/static/...` asset paths. It expects the page fragments under `templates/views/`, stylesheets under `static/css/`, page styles under `static/css/pages/`, JavaScript under `static/js/`, and images under `static/assets/`.
 
-### Frontend work completed
+The frontend uses:
+- HTML sections and controls for the views.
+- CSS files for theme tokens, shared layout/components, final visual styling, and page-specific rules.
+- Vanilla JavaScript modules for navigation, intro transitions, settings, theme, UI components, and preview interactions.
+- Google Fonts loaded from Google Fonts in the document head.
+- `localStorage` for selected appearance/accessibility preferences only.
 
-- Built an introductory screen with an animated Q/P brand reveal.
-- Added the main application workspace.
-- Added Results, History, Guide and Settings views.
-- Added light, dark and system theme handling.
-- Added saved font-size, layout-density, reduced-motion and high-contrast preferences.
-- Added language and framework preference controls.
-- Added a shared loading overlay with capybara reactions.
-- Added sample HTML loading, preview locator output, copy actions and preview history.
-- Split the frontend into separate CSS and JavaScript files.
+## 5. Running the frontend
 
-### What is still a preview
+The supplied files do not include a Flask application entry point, dependency file, or run script. Therefore, they do not establish a complete standalone run command.
 
-The current workspace can display sample locator results. It does not yet parse the pasted HTML or generate real XPath and CSS selectors. The validation panel and code snippet are also preview content.
+The template must be served by a Flask/Jinja application (or another compatible template host) because the HTML contains Jinja `{% include %}` directives and root-relative `/static/...` paths. A plain double-click of `index.html` is not a verified run method.
 
-History currently lives in the browser session while the page is running. Persistent history storage has not been implemented.
+Expected project placement based on the template references:
 
-### Next major work
+```text
+project/
+├── templates/
+│   ├── index.html
+│   └── views/
+│       ├── home.html
+│       ├── workspace.html
+│       ├── results.html
+│       ├── history.html
+│       ├── guide.html
+│       └── settings.html
+└── static/
+    ├── css/
+    │   ├── theme.css
+    │   ├── layout.css
+    │   ├── components.css
+    │   ├── style.css
+    │   └── pages/
+    │       ├── home.css
+    │       ├── workspace.css
+    │       ├── results.css
+    │       ├── history.css
+    │       ├── guide.css
+    │       └── settings.css
+    ├── js/
+    │   ├── theme.js
+    │   ├── components.js
+    │   ├── navigation.js
+    │   ├── app.js
+    │   ├── settings.js
+    │   └── intro.js
+    └── assets/
+        └── image files referenced by the HTML and JavaScript
+```
 
-The next major stage is to connect the frontend to Flask and build the HTML parsing and locator-generation features.
+This is the expected structure inferred from the template URLs and includes; the supplied files do not include the Flask route or configuration that renders it.
 
-## 8. Development Approach
+## 6. Verification status
 
-I am following a step-by-step approach:
+The supplied source files were reviewed for their selectors, event handlers, state, storage calls, and asset references. They do not include automated tests, browser-test scripts, screenshots, or a test report. A user-reported Chrome check of the refined Settings layout is noted separately in `FRONTEND_ARCHITECTURE.md`; it is not independently evidenced by the code files.
 
-1. Understand the problem and write down the requirements.
-2. Plan the screens and application structure.
-3. Build the frontend.
-4. Set up the Flask backend.
-5. Learn how to parse the supplied HTML.
-6. Identify the target element using the original XPath.
-7. Generate alternative XPath and CSS selectors.
-8. Validate the generated locators.
-9. Add automation code generation.
-10. Improve error handling and retry behaviour.
-11. Add persistent history and export.
-12. Test, review and document the application.
+## 7. Source-of-truth rule
 
-I will update this plan as the implementation changes.
-
-## 9. Project Goal
-
-My goal is to build a useful tool while learning the engineering decisions behind it. I want the code to be understandable, organised and maintainable, rather than simply making the interface look complete.
-
----
-
-*This document describes the current project direction. Features marked as planned are not presented as completed functionality.*
+This document describes only behavior visible in the supplied HTML, CSS, and JavaScript. Planned backend behavior is not described as implemented functionality.

@@ -1,0 +1,208 @@
+.intro-screen {
+  width: min(1120px, calc(100vw - 48px), calc(165svh - 36.3px));
+  height: auto;
+  min-height: 0;
+  max-height: calc(100svh - 22px);
+  aspect-ratio: 1.65 / 1;
+  margin: 11px auto;
+}
+
+.app-glass-frame.is-entering,
+.intro-screen.is-entering {
+  animation: glass-frame-enter 780ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.app-glass-frame.is-leaving,
+.intro-screen.intro-leaving {
+  animation: glass-frame-exit 440ms cubic-bezier(0.4, 0, 1, 1) both;
+  pointer-events: none;
+}
+
+@keyframes glass-frame-enter {
+  from {
+    opacity: 0;
+    filter: blur(8px);
+    transform: translateY(22px) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes glass-frame-exit {
+  to {
+    opacity: 0;
+    filter: blur(5px);
+    transform: translateY(-10px) scale(0.97);
+  }
+}
+
+@media (min-width: 651px) {
+  .intro-screen > .intro-top,
+  .intro-screen > .intro-bottom {
+    flex: 0 0 auto;
+  }
+
+  .intro-screen > .intro-content {
+    min-height: 0;
+    flex: 1 1 0;
+    margin: 0 auto;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .app-glass-frame {
+    width: min(1120px, calc(100vw - 32px), calc(165svh - 36.3px));
+    height: auto;
+    min-height: 0;
+    max-height: calc(100svh - 22px);
+    aspect-ratio: 1.65 / 1;
+    margin: 11px auto;
+    overflow: hidden;
+  }
+
+  .app-glass-frame > .topbar,
+  .app-glass-frame > .footer {
+    width: min(1040px, calc(100% - 40px));
+    flex: 0 0 auto;
+  }
+
+  .app-glass-frame > .shell {
+    width: min(1040px, calc(100% - 40px));
+    min-height: 0;
+    flex: 1 1 0;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+    overflow-y: hidden;
+  }
+
+  .app-glass-frame > .shell > .view.active {
+    flex: 1 1 0;
+    min-height: 0;
+  }
+
+}
+
+@media (min-width: 851px) and (max-height: 760px) {
+  .app-glass-frame > .topbar {
+    height: 46px;
+  }
+
+  .app-glass-frame > .footer {
+    padding: 2px 0;
+  }
+}
+
+@media (max-width: 650px) {
+  .intro-screen {
+    width: calc(100% - 20px);
+    height: auto;
+    min-height: calc(100svh - 16px);
+    max-height: none;
+    aspect-ratio: auto;
+    margin: 8px auto;
+  }
+
+  .app-glass-frame {
+    width: calc(100% - 20px);
+    height: auto;
+    min-height: calc(100svh - 16px);
+    max-height: none;
+    aspect-ratio: auto;
+    margin: 8px auto;
+  }
+
+  .app-glass-frame > .topbar,
+  .app-glass-frame > .shell,
+  .app-glass-frame > .footer {
+    width: calc(100% - 32px);
+  }
+}
+
+@media (min-width: 651px) and (max-height: 680px) {
+  .intro-screen > .intro-content {
+    padding: 48px 0 18px;
+  }
+
+  .intro-copy h1 {
+    font-size: clamp(2.65rem, 4vw, 3.35rem);
+    line-height: 1.04;
+    margin: 12px 0 14px;
+  }
+
+  .hero-description {
+    font-size: 0.98rem;
+    line-height: 1.55;
+  }
+
+  .hero-points {
+    gap: 8px 14px;
+    margin: 12px 0 16px;
+  }
+
+  .intro-art {
+    height: min(320px, 36vw);
+    min-height: 270px;
+  }
+}
+
+@media (min-width: 851px) and (max-height: 620px),
+  (min-width: 1152px) and (min-height: 681px) {
+  .intro-screen > .intro-content {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: clamp(16px, 3vw, 32px);
+    padding: 24px 0 10px;
+    overflow-x: hidden;
+  }
+
+  .intro-copy {
+    min-width: 0;
+  }
+
+  .intro-copy h1 {
+    font-size: clamp(2.1rem, 3.2vw, 2.55rem);
+    line-height: 1;
+    margin: 8px 0 10px;
+  }
+
+  .hero-description {
+    font-size: 0.92rem;
+    line-height: 1.45;
+  }
+
+  .hero-points {
+    gap: 6px 10px;
+    margin: 10px 0 12px;
+    font-size: 0.78rem;
+  }
+
+  .intro-art {
+    height: min(250px, 27vw);
+    min-height: 210px;
+  }
+
+  .intro-image-caption {
+    max-width: 80%;
+    padding: 8px 12px;
+    font-size: 0.68rem;
+  }
+}
+
+@media (min-width: 1152px) and (min-height: 681px) {
+  .intro-art {
+    height: min(320px, 32vw);
+    min-height: 270px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-glass-frame.is-entering,
+  .app-glass-frame.is-leaving,
+  .intro-screen.is-entering,
+  .intro-screen.intro-leaving {
+    animation-duration: 0.01ms;
+  }
+}

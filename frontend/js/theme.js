@@ -39,6 +39,10 @@
   buttons.forEach((button) => {
     button.addEventListener("click", () => {
       apply(root.dataset.theme === "dark" ? "light" : "dark");
+      window.QyxUI?.toast(
+        `Switched to ${root.dataset.theme} mode.`,
+        root.dataset.theme === "dark" ? "cozy" : "bath"
+      );
     });
   });
   systemPreference.addEventListener("change", () => {

@@ -1,0 +1,26 @@
+#view-results .results-heading {
+  align-items: flex-start;
+}
+
+#view-results .results-title {
+  margin-top: 4px;
+}
+
+#view-results .result-grid {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+#view-results .code-panel {
+  overflow: hidden;
+}
+
+#view-results .code-panel-summary {
+  cursor: pointer;
+}
+
+@media (min-width: 651px) {
+  #view-results.active {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+}

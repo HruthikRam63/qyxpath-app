@@ -7,511 +7,70 @@
     <title>QyxPath — Find the right element.</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-
     <link
-      href="https://fonts.googleapis.com/css2?family=Tangerine:wght@400;700&family=Quintessential&family=Oregano:ital@0;1&family=DM+Mono:wght@400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Crafty+Girls&family=Tangerine:wght@400;700&family=Quintessential&family=Oregano:ital@0;1&family=DM+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="/static/css/theme.css" />
     <link rel="stylesheet" href="/static/css/layout.css" />
     <link rel="stylesheet" href="/static/css/components.css" />
     <link rel="stylesheet" href="/static/css/style.css" />
+    <link rel="stylesheet" href="/static/css/pages/home.css" />
+    <link rel="stylesheet" href="/static/css/pages/workspace.css" />
+    <link rel="stylesheet" href="/static/css/pages/results.css" />
+    <link rel="stylesheet" href="/static/css/pages/history.css" />
+    <link rel="stylesheet" href="/static/css/pages/guide.css" />
+    <link rel="stylesheet" href="/static/css/pages/settings.css" />
   </head>
-
   <body>
-    <!-- =====================================
-         INTRODUCTION SCREEN
-    ====================================== -->
-    <section class="intro-screen" id="intro-screen">
-      <div class="intro-top">
-        <button
-          class="icon-button"
-          id="intro-theme-toggle"
-          aria-label="Switch theme"
+    {% include "views/home.html" %}
+
+    <div class="app-glass-frame hidden" id="app-frame">
+      <header class="topbar" id="app-topbar">
+        <a
+          class="wordmark"
+          href="#home"
+          data-home-link
+          aria-label="QyxPath home"
         >
+          <span class="brand-mascot-logo">
+            <img src="/static/assets/capybara-logo.png" alt="" />
+          </span>
+          <span class="brand-text"
+            ><span class="brand-initial">Q</span>yx<span class="brand-initial"
+              >P</span
+            >ath</span
+          >
+        </a>
+        <nav class="topnav" aria-label="Main navigation">
+          <button class="nav-link active" data-view-link="workspace">
+            Workspace
+          </button>
+          <button class="nav-link" data-view-link="history">
+            History <span class="nav-count" id="history-count">0</span>
+          </button>
+          <button class="nav-link" data-view-link="guide">Guide</button>
+          <button class="nav-link" data-view-link="settings">Settings</button>
+        </nav>
+        <button class="icon-button" id="theme-toggle" aria-label="Switch theme">
           ☾
         </button>
-      </div>
-      <div class="intro-brand" id="intro-brand">
-        <div class="qp-mark">
-          <span class="letter-q">Q</span>
-          <span class="letter-p">P</span>
-          <img
-            src="/static/assets/capybara-logo.png"
-            alt="QyxPath capybara mascot"
-            class="qp-capybara"
-          />
-        </div>
-        <div class="intro-wordmark">QyxPath</div>
-      </div>
-      <div class="intro-content" id="intro-content">
-        <div class="intro-copy">
-          <div class="eyebrow">
-            <span class="eyebrow-dot"></span> YOUR LITTLE LOCATOR WORKBENCH
-          </div>
-          <h1>
-            <span class="type-line">Find the right element.</span><br /><em
-              class="type-line type-line-second"
-              >Keep your tests happy.</em
-            >
-          </h1>
-          <p class="hero-description">
-            Turn a piece of page HTML and its original XPath into cleaner, more
-            dependable locator ideas.
-          </p>
-          <div class="hero-points">
-            <span>✳ Clear suggestions</span
-            ><span>⌁ Multiple locator styles</span
-            ><span>♡ Tester-friendly</span>
-          </div>
-          <button class="button button-primary begin-button" id="begin-button">
-            Let's begin <span>↗</span>
-          </button>
-        </div>
-        <div class="intro-art">
-          <div class="painted-backdrop"></div>
-          <div class="curtain-panel"></div>
-          <img
-            src="/static/assets/capybara-study.webp"
-            alt="Cozy capybara working at a coding desk"
-            class="intro-scene"
-          />
-          <div class="intro-image-caption">
-            ✦ A little calm for your testing workflow
-          </div>
-        </div>
-      </div>
-      <div class="intro-bottom">
-        <span>QyxPath <b>♡</b></span
-        ><span
-          >Made with a little patience for people who test the details.</span
-        >
-      </div>
-    </section>
-    <!-- =====================================
-         APPLICATION CHROME
-    ====================================== -->
-    <div class="app-glass-frame hidden" id="app-frame">
-    <header class="topbar" id="app-topbar">
-      <a class="wordmark" href="#" data-view-link="workspace"
-        ><span class="brand-mascot-logo"
-          ><img src="/static/assets/capybara-curious.svg" alt="" /></span
-        >QyxPath</a
-      >
-      <nav class="topnav">
-        <button class="nav-link active" data-view-link="workspace">
-          Workspace</button
-        ><button class="nav-link" data-view-link="history">
-          History <span class="nav-count" id="history-count">0</span></button
-        ><button class="nav-link" data-view-link="guide">Guide</button
-        ><button class="nav-link" data-view-link="settings">Settings</button>
-      </nav>
-      <button class="icon-button" id="theme-toggle" aria-label="Switch theme">
-        ☾
-      </button>
-    </header>
-    <!-- =====================================
-         WORKSPACE AND VIEW SECTIONS
-    ====================================== -->
-    <main class="shell" id="app-shell">
-      <section class="view active" id="view-workspace">
-        <div class="workspace-heading">
-          <div>
-            <div class="section-kicker">THE WORKSPACE</div>
-            <h1>Build your locator</h1>
-            <p>
-              Start with the HTML around your element and the XPath you copied
-              from DevTools.
-            </p>
-          </div>
-          <button
-            class="button button-quiet button-small hidden"
-            id="return-to-results"
-          >
-            → Return to results
-          </button>
-        </div>
-        <div class="input-grid">
-          <article class="panel editor-panel">
-            <div class="panel-heading">
-              <div class="panel-title">
-                <span class="panel-icon html-icon">‹›</span>
-                <div>
-                  <h2>HTML context</h2>
-                  <p>Paste the relevant container or parent section</p>
-                </div>
-              </div>
-              <span class="format-tag">HTML</span>
-            </div>
-            <div class="editor-wrap">
-              <div class="line-numbers" id="line-numbers">1</div>
-              <textarea
-                id="html-input"
-                spellcheck="false"
-                placeholder='&lt;div class="login-form"&gt;&#10;  &lt;label for="email"&gt;Email&lt;/label&gt;&#10;  &lt;input id="email" type="text" name="email"&gt;&#10;&lt;/div&gt;'
-              ></textarea>
-            </div>
-            <div class="editor-footer">
-              <span id="html-count">0 characters</span
-              ><button class="text-button" id="load-sample">
-                ↳ Load sample
-              </button>
-            </div>
-          </article>
-          <article class="panel xpath-panel">
-            <div class="panel-heading">
-              <div class="panel-title">
-                <span class="panel-icon xpath-icon">⌘</span>
-                <div>
-                  <h2>Original XPath</h2>
-                  <p>The locator you copied for your target element</p>
-                </div>
-              </div>
-              <span class="format-tag xpath-tag">XPATH</span>
-            </div>
-            <div class="xpath-entry">
-              <span class="xpath-prefix">/</span
-              ><textarea
-                id="xpath-input"
-                rows="4"
-                spellcheck="false"
-                placeholder="//input[@id='email']"
-              ></textarea>
-            </div>
-            <div class="xpath-hint">
-              ⓘ Paste the full XPath, including its leading <code>//</code> or
-              <code>/</code>.
-            </div>
-            <div class="target-card">
-              <img
-                src="/static/assets/capybara-mascot.webp"
-                alt=""
-                class="target-mascot"
-              />
-              <div>
-                <strong>Little tip from the capybara</strong>
-                <p>
-                  Include enough parent HTML so the target can be identified
-                  uniquely.
-                </p>
-              </div>
-              <span class="tip-heart">♡</span>
-            </div>
-          </article>
-        </div>
-        <div class="action-row">
-          <div class="privacy-note">
-            ⌑ Your pasted HTML stays in this browser during this UI preview.
-          </div>
-          <div class="action-buttons">
-            <button class="button button-quiet" id="clear-input">Clear</button
-            ><button class="button button-primary" id="generate-button">
-              Generate locators <span>↗</span>
-            </button>
-          </div>
-        </div>
-      </section>
-      <section class="view" id="view-results">
-        <div class="results-heading">
-          <div>
-            <div class="section-kicker">YOUR LOCATOR IDEAS</div>
-            <p>
-              This is sample presentation data only. The locator engine will be
-              connected in a later backend step.
-            </p>
-          </div>
-          <button class="button button-quiet button-small" id="back-to-input">
-            ← Back to input
-          </button>
-        </div>
-        <div class="result-grid">
-          <article class="panel result-main">
-            <div class="result-topline">
-              <span>Preview only — no backend validation</span>
-            </div>
-            <div class="result-label">SUGGESTED XPATH</div>
-            <div class="locator-code" id="result-xpath">
-              //input[@id='email']
-            </div>
-            <div class="result-actions">
-              <button
-                class="text-button copy-locator"
-                data-copy-target="result-xpath"
-              >
-                ▣ Copy XPath</button
-              ><span class="quality-tag">Stable attribute · example</span>
-            </div>
-            <div class="result-divider"></div>
-            <div class="result-label">CSS SELECTOR EXAMPLE</div>
-            <div class="locator-code secondary-code" id="result-css">
-              #email
-            </div>
-            <div class="result-actions">
-              <button
-                class="text-button copy-locator"
-                data-copy-target="result-css"
-              >
-                ▣ Copy CSS
-              </button>
-            </div>
-          </article>
-          <article class="panel result-side">
-            <div class="panel-heading">
-              <div class="panel-title">
-                <span class="panel-icon check-icon">✓</span>
-                <div>
-                  <h2>Validation preview</h2>
-                  <p>What the real engine will check</p>
-                </div>
-              </div>
-            </div>
-            <ul class="check-list">
-              <li>○ XPath syntax</li>
-              <li>○ Element match count</li>
-              <li>○ Uniqueness</li>
-              <li>○ Dynamic attribute risk</li>
-            </ul>
-            <div class="preview-disclaimer">
-              Not validated against your pasted HTML yet.
-            </div>
-          </article>
-        </div>
-        <article class="panel code-panel">
-          <div class="code-panel-head">
-            <div>
-              <div class="section-kicker">READY FOR YOUR TEST</div>
-              <h2>Code snippet preview</h2>
-            </div>
-            <div class="code-controls">
-              <select id="language-select">
-                <option value="python">Python</option>
-                <option value="java">Java</option>
-                <option value="csharp">C#</option></select
-              ><select id="framework-select">
-                <option value="selenium">Selenium</option>
-                <option value="playwright">Playwright</option>
-              </select>
-            </div>
-          </div>
-          <pre
-            class="code-output"
-          ><code id="generated-code"># Preview only — code generation will be connected later.</code></pre>
-          <div class="code-footer">
-            <span>Example snippet · not executable yet</span
-            ><button class="text-button" id="copy-code">▣ Copy code</button>
-          </div>
-        </article>
-      </section>
-      <section class="view" id="view-history">
-        <div class="page-heading">
-          <div class="section-kicker">YOUR RECENT WORK</div>
-          <h1>History</h1>
-          <p>Recent locator previews saved in this browser session.</p>
-        </div>
-        <div class="panel history-panel" id="history-list"></div>
-      </section>
-      <section class="view" id="view-guide">
-        <div class="page-heading">
-          <div class="section-kicker">QUICK GUIDE</div>
-          <h1>Small steps. Better locators.</h1>
-          <p>A simple guide to using QyxPath.</p>
-        </div>
-        <div class="guide-grid">
-          <article class="panel guide-card">
-            <span>01</span><b>🧩</b>
-            <h2>Copy the HTML</h2>
-            <p>
-              Inspect your target in DevTools and copy its parent container or
-              the smallest useful HTML block.
-            </p>
-          </article>
-          <article class="panel guide-card">
-            <span>02</span><b>⌘</b>
-            <h2>Copy its XPath</h2>
-            <p>
-              Copy the original XPath for the exact element you want to locate.
-            </p>
-          </article>
-          <article class="panel guide-card">
-            <span>03</span><b>🌱</b>
-            <h2>Generate and review</h2>
-            <p>
-              Prefer stable IDs, names, labels and meaningful relationships over
-              long absolute paths.
-            </p>
-          </article>
-        </div>
-        <div class="panel guide-note">
-          <img src="/static/assets/capybara-happy.svg" alt="" />
-          <div>
-            <h2>A note from the capybara</h2>
-            <p>
-              This frontend previews the experience. Real XPath parsing, match
-              counts, uniqueness checks and code generation will be connected to
-              Flask.
-            </p>
-          </div>
-        </div>
-      </section>
-      <section class="view" id="view-settings">
-        <div class="page-heading">
-          <div class="section-kicker">MAKE IT YOURS</div>
-          <h1>Settings</h1>
-          <p>Only preferences that make sense for a focused locator tool.</p>
-        </div>
-        <div class="settings-layout">
-          <aside class="settings-nav panel">
-            <button class="settings-tab active" data-settings-tab="appearance">
-              ◐ Appearance</button
-            ><button class="settings-tab" data-settings-tab="accessibility">
-              ✳ Accessibility</button
-            ><button class="settings-tab" data-settings-tab="preferences">
-              ⌘ Preferences</button
-            ><button class="settings-tab" data-settings-tab="privacy">
-              ⌑ Privacy & data</button
-            ><button class="settings-tab" data-settings-tab="about">
-              ♡ About QyxPath
-            </button>
-          </aside>
-          <div class="settings-content panel">
-            <section class="settings-pane active" id="settings-appearance">
-              <h2>Appearance</h2>
-              <p>Choose the look that feels comfortable while you work.</p>
-              <div class="setting-row">
-                <div>
-                  <strong>Colour theme</strong
-                  ><small>Warm light, cool dark or follow your device.</small>
-                </div>
-                <div class="theme-options">
-                  <button data-theme-choice="light">☀ Light</button
-                  ><button data-theme-choice="dark">☾ Dark</button
-                  ><button data-theme-choice="system">◉ System</button>
-                </div>
-              </div>
-              <div class="setting-row">
-                <div>
-                  <strong>Font size</strong
-                  ><small>Adjust interface text size.</small>
-                </div>
-                <select id="font-size-setting">
-                  <option value="normal">Normal</option>
-                  <option value="large">Large</option>
-                  <option value="small">Small</option>
-                </select>
-              </div>
-              <div class="setting-row">
-                <div>
-                  <strong>Layout density</strong
-                  ><small>Choose workspace spacing.</small>
-                </div>
-                <select id="density-setting">
-                  <option value="comfortable">Comfortable</option>
-                  <option value="compact">Compact</option>
-                </select>
-              </div>
-            </section>
-            <section class="settings-pane" id="settings-accessibility">
-              <h2>Accessibility</h2>
-              <p>Make motion and interaction more comfortable.</p>
-              <div class="setting-row">
-                <div>
-                  <strong>Reduce animations</strong
-                  ><small>Turn off non-essential movement.</small>
-                </div>
-                <input type="checkbox" id="reduce-motion" />
-              </div>
-              <div class="setting-row">
-                <div>
-                  <strong>High contrast</strong
-                  ><small>Increase text and border contrast.</small>
-                </div>
-                <input type="checkbox" id="high-contrast" />
-              </div>
-              <div class="setting-row">
-                <div>
-                  <strong>Keyboard navigation</strong
-                  ><small>Tab, Enter and Escape are supported.</small>
-                </div>
-                <span>Supported</span>
-              </div>
-            </section>
-            <section class="settings-pane" id="settings-preferences">
-              <h2>Workspace preferences</h2>
-              <p>Small defaults for your locator workflow.</p>
-              <div class="setting-row">
-                <div>
-                  <strong>Default code language</strong
-                  ><small>Language used in the result snippet.</small>
-                </div>
-                <select id="default-language">
-                  <option value="python">Python</option>
-                  <option value="java">Java</option>
-                  <option value="csharp">C#</option>
-                </select>
-              </div>
-              <div class="setting-row">
-                <div>
-                  <strong>Default framework</strong
-                  ><small>Framework used in the result snippet.</small>
-                </div>
-                <select id="default-framework">
-                  <option value="selenium">Selenium</option>
-                  <option value="playwright">Playwright</option>
-                </select>
-              </div>
-            </section>
-            <section class="settings-pane" id="settings-privacy">
-              <h2>Privacy & data</h2>
-              <p>Understand what this frontend preview keeps.</p>
-              <div class="setting-row">
-                <div>
-                  <strong>Input handling</strong
-                  ><small
-                    >HTML and XPath stay in the active page session.</small
-                  >
-                </div>
-                <span>Local preview</span>
-              </div>
-              <div class="setting-row">
-                <div>
-                  <strong>Clear session history</strong
-                  ><small
-                    >Remove locator previews from this browser session.</small
-                  >
-                </div>
-                <button
-                  class="button button-quiet button-small"
-                  id="clear-history"
-                >
-                  Clear history
-                </button>
-              </div>
-            </section>
-            <section class="settings-pane" id="settings-about">
-              <h2>About QyxPath</h2>
-              <p>A small, focused helper for people who test the details.</p>
-              <div class="about-card">
-                <img src="/static/assets/capybara-mascot.webp" alt="" />
-                <div>
-                  <strong>QyxPath</strong
-                  ><small>XPath locator assistant · Frontend preview</small
-                  ><small>Built with care, one locator at a time. ♡</small>
-                </div>
-              </div>
-              <p class="settings-footnote">
-                No accounts, billing, newsletters or unnecessary dashboard
-                features.
-              </p>
-            </section>
-          </div>
-        </div>
-      </section>
-    </main>
-    <footer class="footer" id="app-footer">
-      <span>QyxPath <b>♡</b></span
-      ><span>Made with a little patience for people who test the details.</span>
-    </footer>
+      </header>
+
+      <main class="shell" id="app-shell">
+        {% include "views/workspace.html" %}
+        {% include "views/results.html" %}
+        {% include "views/history.html" %}
+        {% include "views/guide.html" %}
+        {% include "views/settings.html" %}
+      </main>
+
+      <footer class="footer" id="app-footer">
+        <span>QyxPath <b>♡</b></span>
+        <span>Made with a little patience for people who test the details.</span>
+      </footer>
     </div>
+
     <div
       class="loader-overlay hidden"
       id="loader-overlay"
@@ -521,11 +80,12 @@
       <div class="loader-card">
         <div class="loader-art-wrap">
           <img
-            src="/static/assets/capybara-mascot.webp"
+            src="/static/assets/19_meditating-isolated.png"
             id="loader-capybara"
-            alt="Capybara helper"
-          /><span class="loader-spark spark-a">✦</span
-          ><span class="loader-spark spark-b">♡</span>
+            alt="Capybara meditating"
+          />
+          <span class="loader-spark spark-a">✦</span>
+          <span class="loader-spark spark-b">♡</span>
         </div>
         <div class="loader-mood" id="loader-mood">deep breath in…</div>
         <h2 id="loader-title">The capybara is on it.</h2>
@@ -535,11 +95,38 @@
           <span>slow and steady</span><span id="loader-percent">0%</span>
         </div>
         <button class="loader-react" id="loader-react">
-          Send a little encouragement ♡
+          Send a little encouragement <span aria-hidden="true">♡</span>
         </button>
       </div>
     </div>
-    <div class="toast" id="toast" role="status"></div>
+    <aside class="toast" id="toast" aria-hidden="true">
+      <img
+        id="toast-image"
+        class="toast-image"
+        src="/static/assets/02_cozy.png"
+        alt=""
+        aria-hidden="true"
+      />
+      <div
+        class="toast-copy"
+        id="toast-copy"
+        role="status"
+        aria-live="polite"
+        aria-atomic="true"
+      >
+        <span class="toast-kicker">CAPYBARA CHECK-IN</span>
+        <strong class="toast-title" id="toast-title"></strong>
+        <p class="toast-message" id="toast-message"></p>
+      </div>
+      <button
+        class="toast-dismiss"
+        id="toast-dismiss"
+        type="button"
+        aria-label="Dismiss notification"
+      >
+        ×
+      </button>
+    </aside>
     <script src="/static/js/theme.js"></script>
     <script src="/static/js/components.js"></script>
     <script src="/static/js/navigation.js"></script>

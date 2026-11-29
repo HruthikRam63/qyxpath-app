@@ -58,7 +58,7 @@
     histCount.textContent = String(history.length);
     if (history.length === 0) {
       hist.innerHTML =
-        '<div class="empty-state"><span class="empty-icon">⌁</span><h2>No locators yet</h2><p>Your generated previews will appear here.</p></div>';
+        '<div class="empty-state"><img class="empty-state-mascot" src="/static/assets/05_sleepy.png" alt=""><h2>No locators yet</h2><p>Your generated previews will appear here.</p></div>';
       return;
     }
 
@@ -80,6 +80,7 @@
         displaySavedResult(item.xpath);
         QyxNavigation.showView("workspace");
         syncReturnButton();
+        QyxUI.toast("Your saved preview is ready to continue.", "growing");
       });
     });
   }
@@ -144,28 +145,61 @@
     renderHistory();
     syncReturnButton();
     showResults();
+    QyxUI.toast("Your locator preview is ready.", "celebrating");
+  }
+
+  let warnedUrl = "";
+
+  function warnIfUrlOnly() {
+    const value = html.value.trim();
+    const containsUrlOnly = /^(?:https?:\/\/|www\.)\S+$/i.test(value);
+    if (!containsUrlOnly) {
+      warnedUrl = "";
+      return false;
+    }
+
+    if (warnedUrl !== value) {
+      QyxUI.toast(
+        "Paste the page's HTML here; a URL by itself is not enough for this preview.",
+        "thinking"
+      );
+      warnedUrl = value;
+    }
+    return true;
   }
 
   html.addEventListener("input", updateLineNumbersAndCount);
+  html.addEventListener("change", () => {
+    if (!warnIfUrlOnly() && html.value.trim()) {
+      QyxUI.toast("HTML context received. The capybara is taking a closer look.", "cheerful");
+    }
+  });
   xpath.addEventListener("input", syncReturnButton);
+  xpath.addEventListener("change", () => {
+    if (xpath.value.trim()) {
+      QyxUI.toast("Your original XPath is ready to review.", "confident");
+    }
+  });
 
   document.getElementById("load-sample")?.addEventListener("click", () => {
     html.value = sample;
     xpath.value = sampleXPath;
     updateLineNumbersAndCount();
-    QyxUI.toast("Sample loaded 🧩");
+    QyxUI.toast("Sample HTML and XPath are in place.", "excited");
   });
 
   document.getElementById("clear-input")?.addEventListener("click", () => {
     html.value = "";
     xpath.value = "";
     updateLineNumbersAndCount();
-    QyxUI.toast("Workspace cleared");
+    warnedUrl = "";
+    QyxUI.toast("Your workspace inputs have been cleared.", "bath");
   });
 
   document.getElementById("generate-button")?.addEventListener("click", () => {
+    if (warnIfUrlOnly()) return;
     if (!html.value.trim() || !xpath.value.trim()) {
-      QyxUI.toast("Add both HTML context and original XPath first 🌱");
+      QyxUI.toast("Add HTML context and an original XPath first.", "thinking");
       return;
     }
     QyxUI.showLoader(generatePreview);
@@ -184,7 +218,10 @@
       showResults();
     } else {
       syncReturnButton();
-      QyxUI.toast("Your input changed. Generate a fresh preview first.");
+      QyxUI.toast(
+        "Your input changed. Generate a fresh preview before returning to results.",
+        "frustrated"
+      );
     }
   });
 
@@ -194,9 +231,16 @@
       if (!target) return;
       try {
         await navigator.clipboard.writeText(target.textContent);
-        QyxUI.toast("Copied ✓");
+        const mood =
+          button.dataset.copyTarget === "result-css" ? "confident" : "cookie";
+        const label =
+          button.dataset.copyTarget === "result-css" ? "CSS selector" : "XPath";
+        QyxUI.toast(`${label} copied to your clipboard.`, mood);
       } catch (error) {
-        QyxUI.toast("Clipboard permission unavailable");
+        QyxUI.toast(
+          "Clipboard access is unavailable. Select and copy the text instead.",
+          "sick"
+        );
       }
     });
   });
@@ -212,9 +256,12 @@
     if (!output) return;
     try {
       await navigator.clipboard.writeText(output.textContent);
-      QyxUI.toast("Code copied ✓");
+      QyxUI.toast("Code example copied to your clipboard.", "coding");
     } catch (error) {
-      QyxUI.toast("Clipboard permission unavailable");
+      QyxUI.toast(
+        "Clipboard access is unavailable. Select and copy the code instead.",
+        "sick"
+      );
     }
   });
 

@@ -23,6 +23,7 @@
   document.querySelectorAll("[data-theme-choice]").forEach((button) => {
     button.addEventListener("click", () => {
       QyxTheme.apply(button.dataset.themeChoice);
+      window.QyxUI?.toast("Your colour theme has been updated.", "bath");
     });
   });
 
@@ -34,10 +35,12 @@
   font?.addEventListener("change", () => {
     document.documentElement.dataset.font = font.value;
     localStorage.setItem("qyxpath-font", font.value);
+    window.QyxUI?.toast("Your text size preference is saved.", "growing");
   });
   density?.addEventListener("change", () => {
     document.documentElement.dataset.density = density.value;
     localStorage.setItem("qyxpath-density", density.value);
+    window.QyxUI?.toast("Workspace spacing has been adjusted.", "cozy");
   });
   motion?.addEventListener("change", () => {
     document.documentElement.classList.toggle("reduce-motion", motion.checked);
@@ -66,7 +69,7 @@
 
   document.getElementById("clear-history")?.addEventListener("click", () => {
     window.QyxApp?.clearHistory();
-    window.QyxUI?.toast("History cleared");
+    window.QyxUI?.toast("Your recent previews have been cleared.", "rainy");
   });
 
   if (font) {

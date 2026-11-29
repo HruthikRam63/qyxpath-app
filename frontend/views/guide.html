@@ -1,0 +1,58 @@
+<section class="view" id="view-guide">
+  <div class="page-heading">
+    <div class="section-kicker">QUICK GUIDE</div>
+    <h1>Small steps. Better locators.</h1>
+    <p>A simple guide to using QyxPath.</p>
+  </div>
+  <div class="guide-grid">
+    <article class="panel guide-card">
+      <span>01</span><b>🧩</b>
+      <h2>Copy the HTML</h2>
+      <p>
+        Inspect your target in DevTools and copy its parent container or the
+        smallest useful HTML block.
+      </p>
+    </article>
+    <article class="panel guide-card">
+      <span>02</span><b>⌘</b>
+      <h2>Copy its XPath</h2>
+      <p>Copy the original XPath for the exact element you want to locate.</p>
+    </article>
+    <article class="panel guide-card">
+      <span>03</span><b>🌱</b>
+      <h2>Generate and review</h2>
+      <p>
+        Prefer stable IDs, names, labels and meaningful relationships over long
+        absolute paths.
+      </p>
+    </article>
+  </div>
+  <article class="panel guide-validation">
+    <div class="guide-validation-heading">
+      <span class="panel-icon check-icon">✓</span>
+      <div>
+        <h2>Validation preview</h2>
+        <p>What the real engine will check</p>
+      </div>
+    </div>
+    <ul class="check-list">
+      <li>○ XPath syntax</li>
+      <li>○ Element match count</li>
+      <li>○ Uniqueness</li>
+      <li>○ Dynamic attribute risk</li>
+    </ul>
+    <div class="preview-disclaimer">
+      Not validated against your pasted HTML yet.
+    </div>
+  </article>
+  <div class="panel guide-note">
+    <img src="/static/assets/17_reading-isolated.png" alt="" />
+    <div>
+      <h2>A note from the capybara</h2>
+      <p>
+        This frontend previews the experience. Real XPath parsing, match counts,
+        uniqueness checks and code generation will be connected to Flask.
+      </p>
+    </div>
+  </div>
+</section>

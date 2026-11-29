@@ -1,266 +1,110 @@
-# QyxPath — Application Architecture
+# QyxPath Frontend — Architecture
 
-## 1. Purpose
+## 1. Rendering model
 
-This document explains how I plan to organise QyxPath and how its frontend and backend will work together.
+`static` asset paths and Jinja includes in `templates/index.html` indicate a Flask/Jinja rendering model. The main template assembles the intro fragment and the application shell, then includes the five app views inside `<main>`.
 
-The main idea is to keep each responsibility in a suitable place. For example, the frontend should handle the interface, while the backend should process HTML and generate locators.
+The browser receives one document containing all views. Navigation toggles the `.active` class; it does not load a separate HTML page for each view.
 
-The architecture will grow as features are implemented. I do not need to create every planned module before it is useful.
+## 2. Template composition
 
-## 2. Technology Stack
+`templates/index.html`:
+- Includes `views/home.html` before the app frame.
+- Defines the top bar and top navigation.
+- Includes Workspace, Results, History, Guide, and Settings inside `#app-shell`.
+- Defines the footer, loader overlay, and toast notification markup.
+- Loads JavaScript in this order: `theme.js`, `components.js`, `navigation.js`, `app.js`, `settings.js`, `intro.js`.
 
-| Layer | Technology | Responsibility |
+The view fragments use stable IDs such as `#view-workspace`, `#view-results`, `#view-history`, `#view-guide`, and `#view-settings`. The JavaScript depends on these IDs.
+
+## 3. Stylesheet layers
+
+| File | Responsibility |
+|---|---|
+| `static/css/theme.css` | CSS custom properties, light/dark palettes, font-family variables, reduced-motion and high-contrast overrides |
+| `static/css/layout.css` | Base reset, intro layout, app shell, top bar, main grids, view layout and shared page positioning |
+| `static/css/components.css` | Shared buttons, panels, badges, notifications, loader, inputs, code display, focus styles and component behavior |
+| `static/css/style.css` | Final visual refinements, glass frame, typography adjustments, responsive/density overrides, page-specific finish rules |
+| `static/css/pages/home.css` | Intro and app-frame sizing, transitions, desktop/mobile frame behavior and intro responsive layout |
+| `static/css/pages/workspace.css` | Workspace input panels and responsive input grid |
+| `static/css/pages/results.css` | Results layout and desktop scrolling |
+| `static/css/pages/history.css` | History panel sizing and internal scrolling |
+| `static/css/pages/guide.css` | Guide cards, validation note and desktop scrolling |
+| `static/css/pages/settings.css` | Settings tabs, panes, setting rows and responsive layout |
+
+`index.html` loads theme, layout, components, and style first, followed by the six page stylesheets.
+
+## 4. JavaScript modules
+
+### `static/js/theme.js`
+Creates `window.QyxTheme`. Reads `qyxpath-theme`, resolves `system` using `matchMedia("(prefers-color-scheme: dark)")`, sets `document.documentElement.dataset.theme`, updates theme-toggle glyphs and theme-choice active states, and persists the selected theme.
+
+### `static/js/components.js`
+Creates `window.QyxUI` with `toast()` and `showLoader()`. It maps capybara mood names to image paths, updates toast content, auto-hides notifications after 4.2 seconds, and runs the staged loader animation. The loader is a timed visual sequence; it does not perform locator processing.
+
+### `static/js/navigation.js`
+Creates `window.QyxNavigation.showView(name)`. It toggles `.active` on `.view` elements and top-nav links, scrolls to the top, and dispatches `qyxpath-settings-open` when Settings is selected.
+
+### `static/js/app.js`
+Owns Workspace and preview behavior:
+- Sample HTML/XPath values.
+- HTML line-number and character-count updates.
+- URL-only input warning.
+- Input clearing and validation of required non-empty fields.
+- Loader-to-preview callback.
+- Simple XPath-to-CSS ID example.
+- Language/framework snippet templates.
+- In-memory history (maximum 15).
+- Copy-to-clipboard handlers.
+- `window.QyxApp.clearHistory()`.
+
+The source comment explicitly says the output is preview-only and that backend integration should replace the preview functions.
+
+### `static/js/settings.js`
+Owns Settings pane switching and preference controls. It persists font size, density, reduced motion, and high contrast. Theme persistence is delegated to `theme.js`. Default language/framework changes update the Results selectors but are not persisted by this module.
+
+### `static/js/intro.js`
+Owns intro reveal timing, reduced-motion initial state, the Begin transition, and the return-to-intro transition through the wordmark link.
+
+## 5. Main interaction flow
+
+```text
+Intro
+  └─ Begin → App frame
+                ├─ Workspace input
+                │    └─ Generate → loader animation
+                │                    └─ generatePreview()
+                │                         ├─ update result text
+                │                         ├─ add history entry
+                │                         └─ show Results
+                ├─ History → reopen an in-memory entry
+                ├─ Guide → static usage guidance
+                └─ Settings → appearance/accessibility/preferences/privacy/about
+```
+
+The loader callback eventually calls `generatePreview()`. That function does not call a backend; it uses the input XPath string as the displayed result.
+
+## 6. State and persistence
+
+| State | Location | Persistence |
 |---|---|---|
-| Frontend | HTML | Page structure |
-| Frontend | CSS | Layout, themes and visual styles |
-| Frontend | Vanilla JavaScript | User interactions |
-| Backend | Python | Application logic |
-| Backend web framework | Flask | Serve the application and expose APIs |
-| HTML and XPath processing | lxml | Parse HTML and evaluate XPath |
-| Version control | Git and GitHub | Track code changes |
-| Automated testing | Pytest and Playwright | Planned automated checks |
-
-## 3. High-Level Structure
-
-QyxPath has two main application layers.
-
-### 3.1 Frontend
-
-The frontend is the part users see and interact with.
-
-It is responsible for:
-
-- Showing the intro screen and application views.
-- Collecting HTML and the original XPath.
-- Sending user input to the backend when the API is available.
-- Displaying locator suggestions and validation details.
-- Allowing the user to choose a language and framework.
-- Showing generated automation code.
-- Managing appearance and workspace preferences.
-
-The current frontend is implemented. Locator generation is still a preview and has not yet been connected to the backend.
-
-### 3.2 Backend
-
-The backend will receive requests from the frontend and perform the processing.
-
-It is planned to:
-
-- Check incoming input.
-- Parse the supplied HTML.
-- Evaluate the original XPath against that HTML.
-- Identify the target element.
-- Generate alternative XPath expressions and CSS selectors.
-- Validate generated locators.
-- Prepare automation code for the selected language and framework.
-- Return understandable errors and retry information.
-
-## 4. Planned Request Flow
-
-When the backend is connected, the expected flow will be:
-
-1. The user enters HTML and an original XPath in the workspace.
-2. The frontend sends both values to a Flask API.
-3. Flask checks that the required values are present.
-4. The HTML parser processes the supplied markup.
-5. The element-finding logic evaluates the original XPath.
-6. The locator generator creates alternative XPath and CSS selectors.
-7. The validator checks syntax and match counts against the supplied HTML.
-8. Flask returns the results as JSON.
-9. The frontend displays the suggestions and their validation details.
-10. The user selects a locator and chooses a language and framework.
-11. The code-generation logic creates the corresponding automation snippet.
-
-This is the planned backend flow. The current frontend does not perform these processing steps yet.
-
-## 5. Planned Backend Modules
-
-The following is a possible structure for the backend as the features are implemented:
-
-```text
-backend/
-  app.py
-  routes/
-    generator.py
-    code_generator.py
-    history.py
-  services/
-    html_parser.py
-    element_finder.py
-    xpath_generator.py
-    css_generator.py
-    locator_validator.py
-    code_generator.py
-  utils/
-    input_validation.py
-    error_handler.py
-```
-
-### Routes
-
-Routes receive HTTP requests and return responses.
-
-| Module | Planned responsibility |
-|---|---|
-| `routes/generator.py` | Receive locator-generation requests |
-| `routes/code_generator.py` | Receive code-generation requests |
-| `routes/history.py` | Handle history operations if history is moved to the backend |
-
-### Services
-
-Services contain the main processing logic.
-
-| Module | Planned responsibility |
-|---|---|
-| `services/html_parser.py` | Parse the supplied HTML |
-| `services/element_finder.py` | Find the target element |
-| `services/xpath_generator.py` | Create XPath suggestions |
-| `services/css_generator.py` | Create CSS selector suggestions |
-| `services/locator_validator.py` | Check syntax and match count |
-| `services/code_generator.py` | Create Selenium and Playwright snippets |
-
-### Utilities
-
-Shared helper functions can be added when needed, such as input checks and consistent error formatting.
-
-## 6. Frontend Structure
-
-The current frontend is a single-page application.
-
-```text
-frontend/
-  index.html
-  assets/
-  css/
-    theme.css
-    layout.css
-    components.css
-    style.css
-  js/
-    app.js
-    components.js
-    intro.js
-    navigation.js
-    settings.js
-    theme.js
-```
-
-The detailed responsibility of each frontend file is documented in [FRONTEND_ARCHITECTURE.md](FRONTEND_ARCHITECTURE.md).
-
-## 7. Planned API Contract
-
-The frontend and backend will communicate using HTTP requests and JSON.
-
-| Method | Endpoint | Purpose | Status |
-|---|---|---|---|
-| GET | `/api/status` | Check whether the backend is responding | Existing starter endpoint; confirm in backend |
-| POST | `/api/generate` | Generate and validate locators | Planned |
-| POST | `/api/code/generate` | Generate automation code | Planned |
-| GET | `/api/history` | Retrieve stored history | Planned |
-| DELETE | `/api/history/<id>` | Delete a stored history item | Planned |
-
-The request shape for locator generation is expected to look like this:
-
-```json
-{
-  "html": "<div><button id='submit'>Submit</button></div>",
-  "original_xpath": "//button[@id='submit']"
-}
-```
-
-The final response format will be decided when the API is implemented. One possible response shape is:
-
-```json
-{
-  "success": true,
-  "locators": [],
-  "errors": []
-}
-```
-
-These examples describe the proposed contract, not a completed API.
-
-## 8. Locator Generation Approach
-
-The first locator engine is intended to use clear, rule-based strategies.
-
-Possible strategies include:
-
-- Stable IDs.
-- Stable attributes such as `name`, `type` and `aria-label`.
-- Element text, where it is suitable.
-- Parent and child relationships.
-- Sibling relationships.
-- Relative XPath expressions.
-
-The engine should not assume that every ID or class is stable. It should inspect the supplied HTML and choose a suitable strategy.
-
-## 9. Validation Approach
-
-The planned validation process will check:
-
-1. Whether the locator syntax is valid.
-2. Whether the locator matches any element in the supplied HTML.
-3. How many elements it matches.
-4. Whether the result is unique in the supplied HTML.
-
-A locator that matches exactly one element in the supplied HTML is not automatically guaranteed to work on the live website. Live-page behaviour will require browser integration and a separate check.
-
-The project currently plans to use `lxml` for HTML parsing and XPath evaluation. CSS selector validation will need a suitable selector-evaluation approach when that feature is implemented.
-
-## 10. Error Handling and Retry
-
-The application should explain common problems in simple language.
-
-Examples include:
-
-- Missing HTML or XPath.
-- Invalid HTML.
-- Invalid XPath syntax.
-- No target element found.
-- More than one matching element.
-- Unsupported language or framework.
-- Unexpected processing errors.
-
-The planned retry flow has up to three attempts using alternative locator strategies. If the attempts are unsuccessful, QyxPath should ask the user for the actual error message.
-
-These are planned generation attempts against the supplied HTML. They are not automatic retries against a live browser page.
-
-## 11. History and Storage
-
-The current frontend keeps preview history in JavaScript memory while the page is running. It is not yet a persistent history service.
-
-A future implementation can use browser storage or a backend data store. The storage choice should be made when the history feature is developed.
-
-## 12. Security and Reliability
-
-The implementation should follow these basic rules:
-
-- Treat pasted HTML as data. Do not execute scripts from it.
-- Validate incoming API data.
-- Escape user-provided values before displaying them as HTML.
-- Prefer `textContent` when inserting plain text into the page.
-- Return understandable errors without exposing unnecessary internal details.
-- Keep frontend presentation separate from backend processing.
-- Avoid storing secrets in source code.
-
-## 13. Development Stages
-
-1. Requirements and documentation.
-2. UI/UX planning.
-3. Application architecture.
-4. Frontend implementation.
-5. Flask API setup.
-6. HTML parsing.
-7. Target element identification.
-8. XPath and CSS generation.
-9. Locator validation.
-10. Automation code generation.
-11. Retry and error handling.
-12. Persistent history and export.
-13. Automated testing and final review.
-
-## 14. Architecture Principle
-
-I want the project structure to stay simple and understandable. I will add a module when there is a real responsibility for it, and I will test each feature as it is introduced.
+| Selected theme | `localStorage` key `qyxpath-theme` | Persistent in this browser profile |
+| Font size | `localStorage` key `qyxpath-font` | Persistent |
+| Density | `localStorage` key `qyxpath-density` | Persistent |
+| Reduced motion | `localStorage` key `qyxpath-motion` | Persistent |
+| High contrast | `localStorage` key `qyxpath-contrast` | Persistent |
+| Current HTML/XPath inputs | DOM textarea values | In-page only in supplied code |
+| Preview history | `history` array in `app.js` | In-memory only; max 15 |
+| Default language/framework | Settings controls and Results selectors | Applied to current controls; not stored by supplied code |
+
+No supplied code writes HTML, XPath, or history to localStorage/sessionStorage.
+
+## 7. Dependencies and integration boundary
+
+The supplied frontend depends on:
+- A template host that processes Jinja include statements.
+- Static file serving at `/static/`.
+- Browser support for the JavaScript APIs used, including `localStorage`, `matchMedia`, and Clipboard API (clipboard may be unavailable, and fallback guidance is shown).
+- Google Fonts network access for the externally loaded font families.
+
+No backend endpoint, request schema, API client, package manifest, or Flask startup file was included in this frontend handoff.

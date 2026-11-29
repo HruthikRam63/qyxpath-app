@@ -1,0 +1,144 @@
+#view-settings .settings-layout {
+  grid-template-columns: 220px minmax(0, 1fr);
+  align-items: stretch;
+  gap: 18px;
+  margin-bottom: 16px;
+}
+
+#view-settings .settings-content,
+#view-settings .settings-nav {
+  min-width: 0;
+}
+
+#view-settings .settings-nav {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 6px;
+  align-self: stretch;
+  padding: 10px;
+}
+
+#view-settings .settings-tab {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  min-height: 42px;
+  padding: 10px 12px;
+  border: 1px solid transparent;
+  text-align: left;
+  transition: background-color 180ms ease, border-color 180ms ease;
+}
+
+#view-settings .settings-tab.active {
+  border-color: var(--line);
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+
+#view-settings .settings-content {
+  min-height: 0;
+  padding: 24px clamp(20px, 2vw, 30px);
+}
+
+#view-settings .settings-pane h2 {
+  margin-bottom: 4px;
+}
+
+#view-settings .settings-pane > p {
+  max-width: 42rem;
+  margin-bottom: 12px;
+}
+
+#view-settings .setting-row {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 20px;
+  padding: 14px 0;
+}
+
+#view-settings .setting-row > div {
+  min-width: 0;
+}
+
+#view-settings .theme-options {
+  justify-content: flex-end;
+}
+
+#view-settings .setting-row select {
+  min-width: 136px;
+}
+
+@media (max-width: 850px) {
+  #view-settings .settings-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  #view-settings .settings-nav {
+    flex-direction: row;
+    justify-content: flex-start;
+    overflow-x: auto;
+  }
+
+  #view-settings .settings-tab {
+    flex: 0 0 auto;
+    width: auto;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 650px) {
+  #view-settings .settings-content {
+    padding: 18px;
+  }
+
+  #view-settings .setting-row {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    gap: 8px;
+    padding: 12px 0;
+  }
+
+  #view-settings .theme-options {
+    justify-content: flex-start;
+  }
+
+  #view-settings .setting-row select {
+    width: 100%;
+  }
+}
+
+html[data-density="compact"] #view-settings .settings-layout {
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+html[data-density="compact"] #view-settings .settings-nav {
+  padding: 8px;
+}
+
+html[data-density="compact"] #view-settings .settings-tab {
+  min-height: 38px;
+  padding: 8px 10px;
+}
+
+html[data-density="compact"] #view-settings .settings-content {
+  padding: 18px;
+}
+
+html[data-density="compact"] #view-settings .setting-row {
+  padding: 11px 0;
+}
+
+@media (max-width: 650px) {
+  html[data-density="compact"] #view-settings .settings-content {
+    padding: 14px;
+  }
+
+  html[data-density="compact"] #view-settings .setting-row {
+    padding: 9px 0;
+  }
+}

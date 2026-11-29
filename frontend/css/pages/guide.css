@@ -1,0 +1,113 @@
+#view-guide .guide-grid {
+  align-items: stretch;
+  gap: 18px;
+}
+
+#view-guide .guide-card,
+#view-guide .guide-validation,
+#view-guide .guide-note {
+  min-width: 0;
+}
+
+#view-guide .page-heading {
+  padding: 38px 0 24px;
+}
+
+#view-guide .page-heading h1 {
+  font-size: clamp(2.4rem, 3.2vw, 2.9rem);
+  line-height: 1.12;
+}
+
+#view-guide .page-heading p {
+  font-size: 1rem;
+}
+
+#view-guide .guide-card {
+  min-height: 250px;
+  padding: 26px;
+}
+
+#view-guide .guide-card > span {
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+#view-guide .guide-card > b {
+  margin: 24px 0 14px;
+  font-size: 2rem;
+}
+
+#view-guide .guide-card h2 {
+  margin: 0 0 10px;
+  font-size: 1.25rem;
+  line-height: 1.3;
+}
+
+#view-guide .guide-note p,
+#view-guide .guide-card p {
+  overflow-wrap: anywhere;
+  font-size: 1rem;
+  line-height: 1.65;
+}
+
+#view-guide .guide-validation {
+  margin-top: 18px;
+  padding: 18px 22px;
+}
+
+#view-guide .guide-validation-heading h2 {
+  font-size: 1.3rem;
+}
+
+#view-guide .guide-validation-heading p {
+  font-size: 0.98rem;
+}
+
+#view-guide .guide-validation .check-list {
+  margin: 12px 0;
+}
+
+#view-guide .guide-validation .check-list li {
+  padding: 8px 0;
+  font-size: 0.98rem;
+  line-height: 1.45;
+}
+
+#view-guide .guide-validation .preview-disclaimer {
+  padding: 10px;
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+#view-guide .guide-note {
+  gap: 20px;
+  margin-top: 18px;
+  padding: 18px 22px;
+}
+
+#view-guide .guide-note img {
+  width: 100px;
+  height: 100px;
+}
+
+#view-guide .guide-note h2 {
+  margin: 0 0 6px;
+  font-size: 1.25rem;
+}
+
+@media (min-width: 651px) {
+  #view-guide.active {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+}
+
+@media (max-width: 850px) {
+  #view-guide .guide-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  #view-guide .guide-card {
+    min-height: 0;
+  }
+}

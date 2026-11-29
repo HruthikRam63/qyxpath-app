@@ -1,330 +1,144 @@
-# QyxPath — Frontend Architecture
+# QyxPath Frontend — File Map and Developer Notes
 
-**Last updated:** 29 November 2026
+## 1. Expected frontend file tree
 
-## 1. Purpose
-
-This document explains how the current QyxPath frontend is organised.
-
-The frontend is a single-page application built with HTML, CSS and Vanilla JavaScript. The goal of separating files is to make it easier to find the code responsible for a particular part of the interface.
-
-This is the structure currently used by the project. It describes the implementation as it exists now, not a proposed framework migration.
-
-## 2. Folder Structure
+The template and static URLs in the supplied source imply this structure:
 
 ```text
-frontend/
-│   index.html
-│
-├───assets/
-│       capybara-curious.svg
-│       capybara-happy.svg
-│       capybara-mascot.webp
-│       capybara-sleepy.svg
-│       capybara-study.webp
-│
-├───css/
-│       theme.css
-│       layout.css
-│       components.css
-│       style.css
-│
-└───js/
-        app.js
-        components.js
-        intro.js
-        navigation.js
-        settings.js
-        theme.js
+templates/
+├── index.html
+└── views/
+    ├── home.html
+    ├── workspace.html
+    ├── results.html
+    ├── history.html
+    ├── guide.html
+    └── settings.html
+
+static/
+├── css/
+│   ├── theme.css
+│   ├── layout.css
+│   ├── components.css
+│   ├── style.css
+│   └── pages/
+│       ├── home.css
+│       ├── workspace.css
+│       ├── results.css
+│       ├── history.css
+│       ├── guide.css
+│       └── settings.css
+├── js/
+│   ├── theme.js
+│   ├── components.js
+│   ├── navigation.js
+│   ├── app.js
+│   ├── settings.js
+│   └── intro.js
+└── assets/
+    └── referenced capybara images
 ```
 
-## 3. HTML Entry Point
+The uploaded files were named `index(1).html`, `components(1).css`, and similar by the upload process. Those upload names are not the runtime paths. The template's `href` and `src` values are the source of truth for expected paths.
 
-### `index.html`
+## 2. HTML ownership
 
-This is the only HTML page in the current frontend.
-
-It contains the markup for:
-
-- Intro screen.
-- Main application frame.
-- Top navigation.
-- Workspace.
-- Results.
-- History.
-- Guide.
-- Settings.
-- Loading overlay.
-- Toast notification.
-
-The page loads the CSS files in this order:
-
-1. `theme.css`
-2. `layout.css`
-3. `components.css`
-4. `style.css`
-
-The JavaScript files are loaded near the end of the page in this order:
-
-1. `theme.js`
-2. `components.js`
-3. `navigation.js`
-4. `app.js`
-5. `settings.js`
-6. `intro.js`
-
-The order matters because some modules expose small shared objects that later modules use.
-
-## 4. CSS File Responsibilities
-
-### `css/theme.css`
-
-This file contains the design tokens and theme-level settings.
-
-It defines:
-
-- Light theme variables.
-- Dark theme variables.
-- Font variables.
-- Background and surface colours.
-- Text colours.
-- Accent colours.
-- Borders and shadows.
-- Reduced-motion rules.
-- High-contrast overrides.
-
-Current font roles:
-
-- Oregano — primary interface font.
-- Tangerine — brand and selected display headings.
-- Quintessential — selected buttons and emphasis labels.
-- DM Mono — code and locator text.
-
-When changing a shared colour or font role, start here rather than adding one-off values throughout the stylesheets.
-
-### `css/layout.css`
-
-This file controls the structure and positioning of the application.
-
-It contains rules for:
-
-- Base page layout.
-- Intro screen layout.
-- Main application frame.
-- Top bar and navigation positioning.
-- Workspace and results grids.
-- View spacing.
-- Responsive breakpoints.
-- Small-screen layout adjustments.
-
-Use this file when changing the position, width, grid or overall spacing of a section.
-
-### `css/components.css`
-
-This file contains reusable interface styles.
-
-Examples include:
-
-- Buttons.
-- Navigation links.
-- Panels and cards.
-- Inputs and text areas.
-- Badges and labels.
-- Loader elements.
-- Toast notifications.
-- Shared hover and focus states.
-
-Use this file when a style belongs to a reusable component rather than one specific page.
-
-### `css/style.css`
-
-This file contains page-specific visual finishing.
-
-It currently includes:
-
-- Intro artwork and image presentation.
-- Theme-specific visual adjustments.
-- Glass-frame appearance.
-- Page-level polish and supporting effects.
-- Some responsive and reduced-motion refinements.
-
-Before adding a rule here, check whether it belongs in the theme, layout or reusable component stylesheet instead.
-
-## 5. JavaScript File Responsibilities
-
-### `js/theme.js`
-
-This module manages the light, dark and system appearance preference.
-
-It:
-
-- Reads the saved theme from `localStorage`.
-- Resolves the system theme when selected.
-- Updates the root `data-theme` attribute.
-- Updates the theme toggle controls.
-- Responds to operating-system theme changes.
-- Exposes `window.QyxTheme.apply()` for other UI controls.
-
-### `js/components.js`
-
-This module contains shared UI behaviour.
-
-It currently provides:
-
-- Toast notifications.
-- The capybara loading overlay.
-- Loader progress and message changes.
-- Capybara expression changes.
-- The encouragement/reaction interaction.
-
-It exposes the shared UI helpers through `window.QyxUI`.
-
-This file should not contain XPath-generation or backend business logic.
-
-### `js/navigation.js`
-
-This module switches between the main application views.
-
-It:
-
-- Reads controls with `data-view-link`.
-- Activates the matching `.view` section.
-- Updates the active top navigation link.
-- Scrolls to the top when changing views.
-- Notifies the settings module when Settings is opened.
-
-It exposes `window.QyxNavigation.showView()` so other modules can navigate without duplicating the view-switching logic.
-
-### `js/app.js`
-
-This module manages the current workspace and preview interactions.
-
-It currently handles:
-
-- HTML and XPath input fields.
-- HTML line numbers and character count.
-- Sample HTML and sample XPath.
-- Clear input action.
-- Preview generation.
-- Preview result display.
-- Language and framework selection for the snippet preview.
-- Copy actions.
-- Temporary preview history.
-- Returning between Workspace and Results.
-- Keeping the return-to-results action hidden when the input has changed since the last preview.
-
-The current locator and code output is preview-only. Real parsing, locator generation and validation should be connected here through a backend API or a clearly separated API module.
-
-### `js/settings.js`
-
-This module manages the settings tabs and user preferences.
-
-It currently handles:
-
-- Settings tab switching.
-- Theme choice buttons.
-- Font-size preference.
-- Layout-density preference.
-- Reduced-motion preference.
-- High-contrast preference.
-- Default language and framework selections.
-- Clearing the current preview history.
-- Saving and restoring supported preferences through `localStorage`.
-
-Font size is applied to the root HTML element so that `rem`-based sizing can respond throughout the interface.
-
-### `js/intro.js`
-
-This module controls the introduction sequence.
-
-It:
-
-- Animates the Q/P mark.
-- Reveals the QyxPath wordmark.
-- Moves the brand into its settled position.
-- Reveals the intro content and artwork.
-- Handles the “Let's begin” action.
-- Opens the main application frame.
-- Uses a settled state when reduced motion is requested.
-
-## 6. Shared JavaScript Namespaces
-
-The current modules use a small number of shared browser globals:
-
-| Namespace | Owner | Purpose |
+| Template | Main element IDs/selectors | Responsibility |
 |---|---|---|
-| `QyxTheme` | `theme.js` | Apply theme choices |
-| `QyxUI` | `components.js` | Toast and loader helpers |
-| `QyxNavigation` | `navigation.js` | Switch application views |
-| `QyxApp` | `app.js` | Workspace and preview actions |
+| `views/home.html` | `#intro-screen`, `#intro-brand`, `#intro-content`, `#begin-button`, `.intro-art` | Intro and animated brand |
+| `views/workspace.html` | `#view-workspace`, `#html-input`, `#xpath-input`, `#line-numbers`, `#html-count`, `#load-sample`, `#clear-input`, `#generate-button` | Input form and preview action |
+| `views/results.html` | `#view-results`, `#result-xpath`, `#result-css`, `#language-select`, `#framework-select`, `#generated-code`, `#copy-code` | Locator and code preview |
+| `views/history.html` | `#view-history`, `#history-list` | In-memory history rendering target |
+| `views/guide.html` | `#view-guide` | Static usage guide |
+| `views/settings.html` | `#view-settings`, `[data-settings-tab]`, `.settings-pane`, preference IDs | Settings interface |
 
-Before creating another global object, check whether the functionality belongs in one of these existing modules.
+`index.html` owns the shared top bar, navigation, app shell, footer, loader overlay, toast, stylesheet links, and script tags.
 
-## 7. How to Make a Frontend Change
+## 3. CSS file map
 
-When adding or changing a UI feature:
+- `theme.css`: root variables, theme palettes, font variables, reduce-motion rules, high-contrast variables.
+- `layout.css`: base document rules and primary structural layout.
+- `components.css`: shared controls, panels, toast, loader, focus treatments and reusable component styling.
+- `style.css`: finishing layer, glass frame, additional responsive and preference overrides.
+- `pages/home.css`: intro and app-frame dimensions/scrolling/transitions.
+- `pages/workspace.css`: Workspace panel/grid behavior.
+- `pages/results.css`: Results view overflow behavior and code panel.
+- `pages/history.css`: History panel flex/scroll behavior.
+- `pages/guide.css`: Guide card and validation layout.
+- `pages/settings.css`: Settings navigation, tabs, rows and responsive behavior.
 
-1. Find the existing HTML element in `index.html`.
-2. Decide whether the change affects layout, a reusable component or page-specific styling.
-3. Put the CSS in the file that owns that responsibility.
-4. Put the JavaScript behaviour in the module responsible for that feature.
-5. Check that required elements exist before attaching event listeners.
-6. Test the feature in both light and dark themes.
-7. Check keyboard focus and reduced-motion behaviour where relevant.
-8. Verify the affected screen at the required viewport sizes.
+Load order matters: `theme.css`, `layout.css`, `components.css`, `style.css`, then page CSS files. Later rules can override earlier rules.
 
-Avoid placing large blocks of CSS or JavaScript inline in `index.html`.
+## 4. JavaScript responsibilities and public globals
 
-## 8. Backend Integration
+| Script | Public interface | Key behavior |
+|---|---|---|
+| `theme.js` | `window.QyxTheme.apply(theme)` | Applies and stores light/dark/system theme |
+| `components.js` | `window.QyxUI.toast(message, mood)`, `window.QyxUI.showLoader(done)` | Toasts and staged loader |
+| `navigation.js` | `window.QyxNavigation.showView(name)` | Switches active `.view` |
+| `app.js` | `window.QyxApp.clearHistory()` | Workspace input, preview, result, history and clipboard logic |
+| `settings.js` | No exported global | Settings tabs and persisted preferences |
+| `intro.js` | No exported global | Intro animation and screen transitions |
 
-The current `app.js` displays preview results. When the Flask API is ready, the frontend should send the HTML and original XPath to the backend.
+Scripts are loaded in the order listed above in `index.html`. This order allows later modules to use globals established by earlier scripts.
 
-The planned request is:
+## 5. Important selectors and state hooks
 
-```http
-POST /api/generate
-Content-Type: application/json
-```
+- View navigation: `[data-view-link]`, `.view`, `.view.active`.
+- Settings tabs: `[data-settings-tab]`, `.settings-pane`, `.settings-pane.active`.
+- Theme choice: `[data-theme-choice]`, `html[data-theme]`.
+- Font size: `html[data-font]`.
+- Density: `html[data-density]`.
+- Reduced motion: `html.reduce-motion`.
+- High contrast: `html.high-contrast`.
+- History open buttons: `[data-open]`.
+- Copy buttons: `.copy-locator[data-copy-target]`.
 
-```json
-{
-  "html": "<html context>",
-  "original_xpath": "//input[@id='email']"
-}
-```
+## 6. Preview implementation details
 
-The API response should be passed to a rendering function that updates the existing result areas.
+`app.js` stores a built-in sample:
+- HTML containing a login form and email input.
+- XPath `//input[@id='email']`.
 
-Important points:
+When Generate is clicked:
+1. It checks for URL-only input and empty required fields.
+2. It calls `QyxUI.showLoader(generatePreview)`.
+3. The loader runs a timed progress animation.
+4. `generatePreview()` copies the original XPath string into the result field.
+5. A regular expression looks for an `@id` predicate to create a simple CSS `#id` example.
+6. A code string is built from the selected language/framework.
+7. The preview is added to the in-memory history (maximum 15).
+8. Results is shown.
 
-- Keep API communication separate from presentation where practical.
-- Show a loading state while waiting for the response.
-- Handle failed requests and invalid responses.
-- Preserve the user's input if generation fails.
-- Use `textContent` for plain text returned by the backend.
-- Do not insert untrusted backend values into `innerHTML` without proper escaping.
+This is a presentation flow. The pasted HTML is not parsed and does not influence locator selection in the current code.
 
-The final API response shape will be documented when the backend endpoint is implemented.
+## 7. Storage and clearing
 
-## 9. Current Verification
+The following keys are used:
+- `qyxpath-theme`
+- `qyxpath-font`
+- `qyxpath-density`
+- `qyxpath-motion`
+- `qyxpath-contrast`
 
-The frontend was checked in a desktop browser at a viewport of 1294 × 706.
+History is an in-memory array inside `app.js`; it is not a storage key. The Clear history button calls `QyxApp.clearHistory()`, which replaces that array with an empty array and rerenders the empty state.
 
-The Workspace, Results, History, Guide and Settings views were checked within the shared application frame. Font-size and density combinations, including Large + Comfortable and Large + Compact, were also checked.
+No “clear all browser data” operation is implemented. Clearing history does not remove saved theme, font, density, motion, or contrast preferences.
 
-JavaScript syntax and `git diff --check` were reported as passing during the current frontend milestone.
+## 8. Running and checking
 
-This verification is limited to the checks described above. It should not be treated as proof that every mobile browser, accessibility scenario or backend integration has been tested.
+The uploaded frontend files do not include `app.py`, `requirements.txt`, a package manifest, a Flask route, or automated test files. The HTML is a Jinja template and expects a server to resolve its includes and serve `/static/` paths.
 
-## 10. Current Limitations
+To run it, place the files in the expected template/static structure and use the project's existing Flask entry point. The exact command depends on that entry point and is not documented by the supplied frontend files.
 
-- Locator generation is still preview behaviour.
-- XPath and CSS validation are not connected to a real engine.
-- Code snippets are examples, not verified executable output.
-- Preview history is held in JavaScript memory and is not persistent.
-- Live webpage inspection and element highlighting are not available.
-- The current desktop verification does not replace a separate mobile test.
+No automated browser test suite or test evidence was included. The source supports manual checks of the user interactions listed in `SRS.md`. A Chrome Settings-layout check was reported by the developer, but no screenshot, recording, or test log was included in this upload.
 
-## 11. Frontend Maintenance Principle
+## 9. Gaps to resolve before backend integration
 
-Each file should have a clear reason to exist. When changing the project, I will try to keep the HTML structure, CSS presentation and JavaScript behaviour separate and easy to follow.
+1. Confirm all referenced image files exist at the exact `/static/assets/...` paths.
+2. Confirm the Flask template names and route that render `index.html`.
+3. Decide whether default language/framework should persist; current settings code only copies them to the Results selectors.
+4. Reconcile the Settings keyboard-support copy with actual keyboard behavior; no Escape key handler is present.
+5. Replace preview-only generation with backend integration and real parsing/validation.
+6. Decide whether history should remain session-only or become persistent.
+7. Add automated tests and record browser/viewport coverage when those checks are performed.

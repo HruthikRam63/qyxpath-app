@@ -8,6 +8,7 @@
   --font-primary: "Oregano", cursive;
   --font-heading: "Tangerine", cursive;
   --font-emphasis: "Quintessential", serif;
+  --font-friendly: "Crafty Girls", cursive;
   --font-code: "DM Mono", monospace;
   --bg: #f7e6e2;
   --bg-deep: #f2d6d1;
@@ -25,6 +26,8 @@
   --blue: #8a3830;
   --blue-soft: #f0d7d2;
   --green: #216146;
+  --brand-capybara: #c9824f;
+  --brand-wordmark: #321817;
   --shadow: 0 22px 70px rgba(93, 34, 28, 0.14);
   --shadow-small: 0 8px 28px rgba(93, 34, 28, 0.09);
 }
@@ -47,6 +50,8 @@ html[data-theme="dark"] {
   --blue: #d99a91;
   --blue-soft: #382321;
   --green: #91dfaf;
+  --brand-capybara: #e6a16c;
+  --brand-wordmark: #fff8f6;
   --shadow: 0 24px 75px rgba(0, 0, 0, 0.5);
   --shadow-small: 0 9px 30px rgba(0, 0, 0, 0.32);
 }

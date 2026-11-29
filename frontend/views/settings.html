@@ -1,0 +1,145 @@
+<section class="view" id="view-settings">
+  <div class="page-heading">
+    <div class="section-kicker">MAKE IT YOURS</div>
+    <h1>Settings</h1>
+    <p>Only preferences that make sense for a focused locator tool.</p>
+  </div>
+  <div class="settings-layout">
+    <aside class="settings-nav panel">
+      <button class="settings-tab active" data-settings-tab="appearance">
+        ◐ Appearance</button
+      ><button class="settings-tab" data-settings-tab="accessibility">
+        ✳ Accessibility</button
+      ><button class="settings-tab" data-settings-tab="preferences">
+        ⌘ Preferences</button
+      ><button class="settings-tab" data-settings-tab="privacy">
+        ⌑ Privacy & data</button
+      ><button class="settings-tab" data-settings-tab="about">
+        ♡ About QyxPath
+      </button>
+    </aside>
+    <div class="settings-content panel">
+      <section class="settings-pane active" id="settings-appearance">
+        <h2>Appearance</h2>
+        <p>Choose the look that feels comfortable while you work.</p>
+        <div class="setting-row">
+          <div>
+            <strong>Colour theme</strong>
+            <small>Warm light, cool dark or follow your device.</small>
+          </div>
+          <div class="theme-options">
+            <button data-theme-choice="light">☀ Light</button>
+            <button data-theme-choice="dark">☾ Dark</button>
+            <button data-theme-choice="system">◉ System</button>
+          </div>
+        </div>
+        <div class="setting-row">
+          <div>
+            <strong>Font size</strong>
+            <small>Adjust interface text size.</small>
+          </div>
+          <select id="font-size-setting">
+            <option value="normal">Normal</option>
+            <option value="large">Large</option>
+            <option value="small">Small</option>
+          </select>
+        </div>
+        <div class="setting-row">
+          <div>
+            <strong>Layout density</strong>
+            <small>Choose workspace spacing.</small>
+          </div>
+          <select id="density-setting">
+            <option value="comfortable">Comfortable</option>
+            <option value="compact">Compact</option>
+          </select>
+        </div>
+      </section>
+      <section class="settings-pane" id="settings-accessibility">
+        <h2>Accessibility</h2>
+        <p>Make motion and interaction more comfortable.</p>
+        <div class="setting-row">
+          <div>
+            <strong>Reduce animations</strong>
+            <small>Turn off non-essential movement.</small>
+          </div>
+          <input type="checkbox" id="reduce-motion" />
+        </div>
+        <div class="setting-row">
+          <div>
+            <strong>High contrast</strong>
+            <small>Increase text and border contrast.</small>
+          </div>
+          <input type="checkbox" id="high-contrast" />
+        </div>
+        <div class="setting-row">
+          <div>
+            <strong>Keyboard navigation</strong>
+            <small>Tab, Enter and Escape are supported.</small>
+          </div>
+          <span>Supported</span>
+        </div>
+      </section>
+      <section class="settings-pane" id="settings-preferences">
+        <h2>Workspace preferences</h2>
+        <p>Small defaults for your locator workflow.</p>
+        <div class="setting-row">
+          <div>
+            <strong>Default code language</strong>
+            <small>Language used in the result snippet.</small>
+          </div>
+          <select id="default-language">
+            <option value="python">Python</option>
+            <option value="java">Java</option>
+            <option value="csharp">C#</option>
+          </select>
+        </div>
+        <div class="setting-row">
+          <div>
+            <strong>Default framework</strong>
+            <small>Framework used in the result snippet.</small>
+          </div>
+          <select id="default-framework">
+            <option value="selenium">Selenium</option>
+            <option value="playwright">Playwright</option>
+          </select>
+        </div>
+      </section>
+      <section class="settings-pane" id="settings-privacy">
+        <h2>Privacy & data</h2>
+        <p>Understand what this frontend preview keeps.</p>
+        <div class="setting-row">
+          <div>
+            <strong>Input handling</strong>
+            <small>HTML and XPath stay in the active page session.</small>
+          </div>
+          <span>Local preview</span>
+        </div>
+        <div class="setting-row">
+          <div>
+            <strong>Clear session history</strong>
+            <small>Remove locator previews from this browser session.</small>
+          </div>
+          <button class="button button-quiet button-small" id="clear-history">
+            Clear history
+          </button>
+        </div>
+      </section>
+      <section class="settings-pane" id="settings-about">
+        <h2>About QyxPath</h2>
+        <p>A small, focused helper for people who test the details.</p>
+        <div class="about-card">
+          <img src="/static/assets/20_growing-isolated.png" alt="" />
+          <div>
+            <strong>QyxPath</strong>
+            <small>XPath locator assistant · Frontend preview</small>
+            <small>Built with care, one locator at a time. ♡</small>
+          </div>
+        </div>
+        <p class="settings-footnote">
+          No accounts, billing, newsletters or unnecessary dashboard features.
+        </p>
+      </section>
+    </div>
+  </div>
+</section>

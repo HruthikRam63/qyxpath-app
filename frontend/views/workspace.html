@@ -1,0 +1,96 @@
+<section class="view active" id="view-workspace">
+  <div class="workspace-heading">
+    <div>
+      <div class="section-kicker">THE WORKSPACE</div>
+      <h1>Build your locator</h1>
+      <p>
+        Start with the HTML around your element and the XPath you copied from
+        DevTools.
+      </p>
+    </div>
+    <button
+      class="button button-quiet button-small hidden"
+      id="return-to-results"
+    >
+      → Return to results
+    </button>
+  </div>
+  <div class="input-grid">
+    <article class="panel editor-panel">
+      <div class="panel-heading">
+        <div class="panel-title">
+          <span class="panel-icon html-icon">‹›</span>
+          <div>
+            <h2>HTML context</h2>
+            <p>Paste the relevant container or parent section</p>
+          </div>
+        </div>
+        <span class="format-tag">HTML</span>
+      </div>
+      <div class="editor-wrap">
+        <div class="line-numbers" id="line-numbers">1</div>
+        <textarea
+          id="html-input"
+          spellcheck="false"
+          placeholder='&lt;div class="login-form"&gt;&#10;  &lt;label for="email"&gt;Email&lt;/label&gt;&#10;  &lt;input id="email" type="text" name="email"&gt;&#10;&lt;/div&gt;'
+        ></textarea>
+      </div>
+      <div class="editor-footer">
+        <span id="html-count">0 characters</span>
+        <button class="text-button" id="load-sample">↳ Load sample</button>
+      </div>
+    </article>
+    <article class="panel xpath-panel">
+      <div class="panel-heading">
+        <div class="panel-title">
+          <span class="panel-icon xpath-icon">⌘</span>
+          <div>
+            <h2>Original XPath</h2>
+            <p>The locator you copied for your target element</p>
+          </div>
+        </div>
+        <span class="format-tag xpath-tag">XPATH</span>
+      </div>
+      <div class="xpath-entry">
+        <span class="xpath-prefix">/</span>
+        <textarea
+          id="xpath-input"
+          rows="4"
+          spellcheck="false"
+          placeholder="//input[@id='email']"
+        ></textarea>
+      </div>
+      <div class="xpath-hint">
+        ⓘ Paste the full XPath, including its leading <code>//</code> or
+        <code>/</code>.
+      </div>
+      <details class="target-card">
+        <summary class="target-card-summary">
+          <img
+            src="/static/assets/01_detective.png"
+            alt=""
+            class="target-mascot"
+          />
+          <strong>Little tip from the capybara</strong>
+          <span class="target-card-disclosure" aria-hidden="true">⌄</span>
+        </summary>
+        <div class="target-card-content">
+          <p>
+            Include enough parent HTML so the target can be identified uniquely.
+          </p>
+        </div>
+      </details>
+    </article>
+  </div>
+  <div class="action-row">
+    <div class="privacy-note">
+      ⌑ Your pasted HTML stays in this browser during this UI preview.
+    </div>
+    <div class="action-buttons">
+      <button class="button button-quiet" id="clear-input">Clear</button>
+      <button class="button button-primary" id="generate-button">
+        Generate locators <span>↗</span>
+      </button>
+    </div>
+  </div>
+</section>
